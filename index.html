@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Silat Sport Jakarta (SSJ) — Tradisi, Disiplin, Juara</title>
+<meta name="description" content="Portofolio resmi Silat Sport Jakarta (SSJ): profil, dewan pelatih, prestasi, dokumentasi, sekolah mitra, dan kontak pencak silat di Jakarta.">
+<meta name="author" content="Silat Sport Jakarta">
+<meta name="theme-color" content="#3B82F6">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Silat Sport Jakarta">
+<meta property="og:title" content="Silat Sport Jakarta (SSJ) — Tradisi, Disiplin, Juara">
+<meta property="og:description" content="Merawat warisan pencak silat, membentuk disiplin, melahirkan juara. Kenali profil, pelatih, prestasi, dan dokumentasi SSJ.">
+<meta property="og:image" content="assets/images/logo/logo-ssj.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Silat Sport Jakarta (SSJ)">
+<meta name="twitter:description" content="Portofolio resmi Silat Sport Jakarta — pencak silat, karakter, dan prestasi.">
+<meta name="twitter:image" content="assets/images/logo/logo-ssj.jpeg">
+<link rel="icon" type="image/jpeg" href="assets/images/logo/logo-ssj.jpeg">
+<link rel="apple-touch-icon" href="assets/images/logo/logo-ssj.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&family=Source+Serif+4:wght@500;600;700&display=swap">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsOrganization",
+  "name": "Silat Sport Jakarta",
+  "alternateName": "SSJ",
+  "description": "Organisasi pembinaan pencak silat di Jakarta yang berfokus pada tradisi, disiplin, karakter, dan prestasi.",
+  "sport": "Pencak Silat",
+  "areaServed": "Jakarta, Indonesia",
+  "sameAs": [
+    "https://wa.me/6289673651810",
+    "https://www.instagram.com/silat_sport_jkt",
+    "https://www.tiktok.com/@silatsportjakarta"
+  ]
+}
+</script>
+
+<style>
+/* =========================================================
+   SILAT SPORT JAKARTA (SSJ) — GAYA HALAMAN
+   ---------------------------------------------------------
+   DAFTAR ISI
+   1.  Token warna & dasar — PALET BIRU (satu warna polos per bidang)
+   2.  Bidang berwarna & komponen umum (tombol, ikon, media, label bagian)
+   3.  Top bar & header
+   4.  Menu layar penuh (mobile/tablet)
+   5.  Hero
+   6.  Tentang SSJ
+   7.  Dewan Pelatih
+   8.  Dokumentasi + filter + lightbox
+   9.  Sekolah Mitra
+   10. Kontak
+   11. Footer
+   12. Tombol musik, kembali ke atas
+   13. Responsif & aksesibilitas
+   ========================================================= */
+
+/* ---------- 1. Token warna & dasar ---------- */
+:root{
+  --font-body:'Inter','Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  --font-display:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --font-logo:'Michroma','Arial Black',Impact,sans-serif;
+
+  --container:1200px;
+  --gutter:clamp(18px,4vw,40px);
+  --section-y:clamp(56px,6.4vw,92px);
+  --radius:8px;
+  --radius-sm:6px;
+  --ease:cubic-bezier(.2,.6,.3,1);
+
+  /* =======================================================
+     PALET BIRU — SATU WARNA POLOS PER BIDANG (TANPA GRADIEN)
+     Top bar                : #3B82F6  (biru)
+     Header + menu + footer : #93C5FD  (biru muda)
+     Semua kartu/tabel      : #EFF6FF  (biru sangat muda)
+     Latar isi halaman      : #FFFFFF  (putih)
+     ======================================================= */
+  --blue-top:#3B82F6;                      /* top bar */
+  --blue-soft:#93C5FD;                     /* header, menu mobile, footer */
+  --blue-card:#EFF6FF;                     /* semua kartu/tabel */
+
+  /* Teks & garis di atas bidang biru muda #93C5FD (header, menu, footer) */
+  --on-soft:#0f172a;
+  --on-soft-2:#1e293b;
+  --on-soft-mute:#1e3a5f;
+  --on-soft-accent:#1e3a8a;
+  --on-soft-line:rgba(15,23,42,.16);
+  --on-soft-line-strong:rgba(15,23,42,.42);
+  --on-soft-fill:rgba(15,23,42,.07);
+
+  /* Teks & garis di atas top bar biru #3B82F6 */
+  --on-top:#ffffff;
+  --on-top-soft:rgba(255,255,255,.92);
+  --on-top-line:rgba(255,255,255,.28);
+  --on-top-fill:rgba(255,255,255,.16);
+
+  /* Aksen biru untuk elemen di atas latar putih */
+  --accent:#2563EB;
+  --accent-hover:#1D4ED8;
+  --accent-text:#1D4ED8;
+
+  /* Garis tepi kartu/tabel #EFF6FF agar tetap terlihat di atas latar putih */
+  --card-line:#BFDBFE;
+  --card-line-strong:#60A5FA;
+
+  /* Latar halaman: putih murni (tanpa mode gelap) */
+  --bg:#ffffff;
+  --placeholder:#f5f6f7;
+  --hover:rgba(16,24,40,.045);
+  --ink:#101828;
+  --ink-2:#344054;
+  --muted:#5d6878;
+  --line:#e3e7ec;
+  --line-strong:#c5ccd6;
+  --shadow:0 8px 24px rgba(16,24,40,.08);
+  --logo-border:rgba(15,23,42,.2);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{
+  color-scheme:light;
+  scroll-behavior:smooth;
+  scroll-padding-top:86px;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.65;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+body.menu-open,body.lightbox-open{overflow:hidden}
+img,svg{display:block}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:not(:disabled){cursor:pointer}
+h1,h2,h3,h4,p,figure,blockquote{margin-top:0}
+ul{margin:0;padding:0}
+[hidden]{display:none!important}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;border-radius:4px}
+
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.skip-link{position:fixed;top:10px;left:10px;z-index:1000;padding:10px 16px;border-radius:var(--radius-sm);background:var(--accent);color:#fff;font-weight:600;font-size:.85rem;transform:translateY(-160%);transition:transform .2s ease}
+.skip-link:focus{transform:translateY(0)}
+
+/* ---------- 2. Komponen umum ---------- */
+.icon{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon--sm{width:14px;height:14px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:46px;padding:0 20px;
+  border:1px solid transparent;border-radius:var(--radius-sm);
+  font-size:.88rem;font-weight:600;letter-spacing:.01em;line-height:1;white-space:nowrap;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease;
+}
+.btn .icon{width:16px;height:16px}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn-secondary{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+.btn-secondary:hover{border-color:var(--ink);background:var(--hover)}
+.btn-sm{height:38px;padding:0 15px;font-size:.8rem}
+
+/* ---------- Bidang berwarna: SATU WARNA POLOS PER BIDANG ----------
+   1) Top bar                     : biru #3B82F6, teks putih.
+   2) Header, menu mobile, footer : biru muda #93C5FD, teks gelap.
+   3) Semua kartu/tabel           : biru sangat muda #EFF6FF, teks gelap.
+   Tiap bidang memakai satu warna latar polos (tanpa gradien) dan token
+   teks/garisnya diganti otomatis agar tetap kontras. */
+.topbar{
+  background:var(--blue-top);
+  color:var(--on-top);
+  --muted:var(--on-top-soft);
+  --line:var(--on-top-line);
+  --line-strong:rgba(255,255,255,.55);
+  --hover:var(--on-top-fill);
+}
+.site-header,.mobile-menu,.site-footer{
+  background:var(--blue-soft);
+  color:var(--on-soft);
+  --ink:var(--on-soft);
+  --ink-2:var(--on-soft-2);
+  --muted:var(--on-soft-mute);
+  --line:var(--on-soft-line);
+  --line-strong:var(--on-soft-line-strong);
+  --accent-text:var(--on-soft-accent);
+  --hover:var(--on-soft-fill);
+  --placeholder:var(--on-soft-fill);
+}
+.pillar,.coach-card,.gallery-card,.partner-card,.partner-cta,.contact-card{
+  background:var(--blue-card);
+  --line:var(--card-line);
+  --line-strong:var(--card-line-strong);
+}
+.contact-shell{background:var(--bg)}
+
+/* Tombol utama di header (di atas biru muda): biru tua dengan teks putih */
+.site-header .btn-primary{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.site-header .btn-primary:hover{background:#1E40AF;border-color:#1E40AF}
+
+/* Wadah media: gambar selalu rapi, dan bila file hilang tampil keterangan */
+.media{position:relative;display:block;overflow:hidden;background:var(--placeholder)}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media.is-missing{display:flex;align-items:center;justify-content:center;border:1px dashed var(--line-strong)}
+.media.is-missing img{display:none}
+.media.is-missing::after{
+  content:attr(data-fallback);
+  padding:14px;text-align:center;
+  font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* Logo SSJ: gambar asli berlatar hitam, dipotong rapi agar hanya logo yang tampak */
+.logo-plate{
+  position:relative;display:block;flex:0 0 auto;overflow:hidden;
+  background:#000;border:1px solid var(--logo-border);border-radius:5px;line-height:0;
+}
+.logo-plate img{position:absolute;left:50%;top:50%;max-width:none;height:auto;transform:translate(-50%,-50%)}
+.logo-plate--sm{width:92px;height:38px}
+.logo-plate--sm img{width:108px;margin-top:3px}
+.logo-plate--md{width:104px;height:43px}
+.logo-plate--md img{width:122px;margin-top:4px}
+.logo-plate--lg{width:132px;height:55px}
+.logo-plate--lg img{width:155px;margin-top:5px}
+
+/* Label bagian */
+.section{position:relative;padding-block:var(--section-y);border-top:1px solid var(--line);background:var(--bg)}
+.section-head{margin-bottom:clamp(28px,3.4vw,44px)}
+.section-kicker{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);
+}
+.section-kicker .idx{color:var(--accent-text)}
+.section-kicker::after{content:"";width:26px;height:1px;background:var(--line-strong)}
+.section-title{
+  margin:0 0 14px;
+  font-family:var(--font-display);font-weight:600;
+  font-size:clamp(1.85rem,3.3vw,2.7rem);line-height:1.16;letter-spacing:-.01em;color:var(--ink);
+}
+.section-title .accent{color:var(--accent-text)}
+.section-lead{margin:0;max-width:64ch;font-size:1rem;line-height:1.75;color:var(--muted)}
+.mini-label{display:block;margin-bottom:10px;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+
+/* ---------- 3. Top bar & header (top bar #3B82F6, header #93C5FD) ---------- */
+.topbar{border-bottom:1px solid var(--line);font-size:.74rem;color:var(--muted)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:34px}
+.topbar-note{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:500}
+.topbar-note::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--on-top)}
+.topbar-links{display:flex;align-items:center;gap:18px}
+.topbar-links a{font-weight:500;white-space:nowrap;transition:color .2s ease}
+.topbar-links a:hover{color:#DBEAFE}
+
+.site-header{
+  position:sticky;top:0;z-index:200;
+  border-bottom:1px solid var(--line);
+  transition:background-color .25s var(--ease),box-shadow .25s var(--ease);
+}
+.site-header.is-scrolled{box-shadow:var(--shadow)}
+.header-inner{display:flex;align-items:center;gap:20px;min-height:70px}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto;min-width:0}
+.brand-name{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-name strong{font-size:.92rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap;color:var(--ink)}
+.brand-name span{font-size:.62rem;font-weight:500;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+.primary-nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.primary-nav a{
+  position:relative;padding:10px 11px;
+  font-size:.85rem;font-weight:500;color:var(--ink-2);white-space:nowrap;
+  transition:color .2s ease;
+}
+.primary-nav a:hover{color:var(--ink)}
+.primary-nav a[aria-current="true"]{color:var(--ink);font-weight:600}
+.primary-nav a[aria-current="true"]::after{content:"";position:absolute;left:11px;right:11px;bottom:2px;height:2px;background:var(--on-soft-accent)}
+
+.header-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.icon-btn{
+  width:38px;height:38px;padding:0;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:transparent;color:var(--ink);
+  transition:border-color .2s ease,background-color .2s ease,color .2s ease;
+}
+.icon-btn:hover{border-color:var(--line-strong);background:var(--hover)}
+.nav-toggle{display:none}
+.nav-toggle .icon-close{display:none}
+.nav-toggle[aria-expanded="true"] .icon-menu{display:none}
+.nav-toggle[aria-expanded="true"] .icon-close{display:block}
+
+/* ---------- 4. Menu layar penuh (mobile/tablet) ---------- */
+.mobile-menu{
+  position:fixed;inset:0;z-index:500;
+  display:flex;overflow-y:auto;overscroll-behavior:contain;
+  background:#FFFFFF;
+  color:#172033;
+  --ink:#172033;
+  --ink-2:#334155;
+  --muted:#64748B;
+  --line:#E2E8F0;
+  --line-strong:#CBD5E1;
+  --hover:#F1F5F9;
+  animation:menuIn .22s var(--ease) both;
+}
+.mobile-menu[hidden]{display:none!important}
+@keyframes menuIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.mobile-menu-inner{width:100%;min-height:100%;display:flex;flex-direction:column;padding:0 var(--gutter) 26px}
+.mobile-menu-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px;border-bottom:1px solid var(--line)}
+.mobile-menu-actions{display:flex;align-items:center;gap:8px}
+.menu-close{
+  width:38px;height:38px;padding:0;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:var(--radius-sm);background:transparent;color:var(--ink);
+  transition:border-color .2s ease,background-color .2s ease;
+}
+.menu-close:hover{border-color:var(--line-strong);background:var(--hover)}
+.menu-close .icon{width:20px;height:20px}
+
+.mobile-menu-nav{display:flex;flex-direction:column;margin-top:clamp(26px,6vh,60px)}
+.mobile-menu-nav a{
+  display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:8px;
+  padding:clamp(12px,2.1vh,17px) 0;
+  border-bottom:1px solid var(--line);
+  color:var(--ink);
+  transition:color .2s ease,padding-left .25s var(--ease);
+}
+.mobile-menu-nav a:first-child{border-top:1px solid var(--line)}
+.mm-num{font-family:var(--font-body);font-size:.7rem;font-weight:600;letter-spacing:.08em;color:var(--accent-text)}
+.mm-label{font-family:var(--font-display);font-size:clamp(1.55rem,6.4vw,2.1rem);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.mm-arrow{font-family:var(--font-body);font-size:1rem;color:var(--muted);transition:transform .25s var(--ease),color .2s ease}
+.mobile-menu-nav a:hover,.mobile-menu-nav a:focus-visible{color:var(--accent-text);padding-left:6px}
+.mobile-menu-nav a:hover .mm-arrow,.mobile-menu-nav a:focus-visible .mm-arrow{transform:translateX(4px);color:var(--accent-text)}
+.mobile-menu-nav a[aria-current="true"]{color:var(--accent-text)}
+.mobile-menu-foot{margin-top:auto;padding-top:36px;display:flex;flex-direction:column;gap:14px}
+.mm-contact{width:fit-content;font-size:.86rem;font-weight:600;color:var(--ink)}
+.mm-contact:hover{color:var(--accent-text)}
+.mm-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)}
+.mm-copy{font-size:.72rem;color:var(--muted)}
+.mm-socials{display:flex;gap:8px}
+.mm-socials a{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--ink-2);transition:border-color .2s ease,color .2s ease}
+.mm-socials a:hover{border-color:var(--line-strong);color:var(--accent-text)}
+.mm-socials .icon{width:18px;height:18px}
+
+/* ---------- 5. Hero ---------- */
+.hero{padding:clamp(38px,5vw,68px) 0 clamp(48px,5.6vw,80px);background:var(--bg)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:20px;
+  font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-text);
+}
+.hero-kicker::before{content:"";width:26px;height:2px;background:var(--accent)}
+/* Judul besar memakai Michroma — huruf kotak-lebar yang menyerupai tulisan pada logo SSJ */
+.hero-title{
+  margin:0 0 22px;
+  font-family:var(--font-logo);font-weight:400;
+  font-size:clamp(1.7rem,5.2vw,3.35rem);
+  line-height:1.16;letter-spacing:.005em;text-transform:uppercase;color:var(--ink);
+  overflow-wrap:break-word;
+}
+.hero-title span{display:block}
+.hero-title .accent{color:var(--accent-text)}
+.hero-tagline{
+  margin:0 0 14px;
+  font-family:var(--font-display);font-size:clamp(1.18rem,1.9vw,1.45rem);font-weight:600;line-height:1.38;color:var(--ink);
+}
+.hero-desc{margin:0 0 30px;max-width:56ch;font-size:1rem;line-height:1.78;color:var(--muted)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.hero-figure{position:relative;margin:0;width:100%;max-width:480px;margin-left:auto}
+.hero-media{aspect-ratio:4/5;border-radius:var(--radius);border:1px solid var(--line)}
+/* LOGO SSJ DI POJOK KIRI BAWAH FOTO HERO — satu-satunya elemen di atas foto */
+.hero-logo{position:absolute;left:14px;bottom:14px;z-index:2;border:1px solid rgba(255,255,255,.22);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+
+/* ---------- 6. Tentang SSJ ---------- */
+.about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:start}
+.about-figure{margin:0}
+.about-media{aspect-ratio:4/3;border-radius:var(--radius);border:1px solid var(--line)}
+.about-caption{display:flex;flex-direction:column;gap:2px;margin-top:14px;padding-left:12px;border-left:2px solid var(--accent);font-size:.82rem;line-height:1.5;color:var(--muted)}
+.about-caption strong{font-size:.86rem;font-weight:600;color:var(--ink)}
+.about-copy h3{margin:0 0 16px;font-family:var(--font-display);font-weight:600;font-size:clamp(1.45rem,2.2vw,1.85rem);line-height:1.28;color:var(--ink)}
+.about-copy p{margin:0 0 14px;font-size:.96rem;line-height:1.8;color:var(--ink-2)}
+.about-copy p:last-child{margin-bottom:0}
+
+.pillars-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,52px)}
+.pillar{border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px 28px;transition:border-color .2s ease}
+.pillar:hover{border-color:var(--line-strong)}
+.pillar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.pillar-num{font-size:.68rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.pillar-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--radius-sm);background:#ffffff;color:var(--accent-text)}
+.pillar-icon .icon{width:17px;height:17px}
+.pillar h3{margin:0 0 8px;font-size:1.05rem;font-weight:600;color:var(--ink)}
+.pillar p{margin:0;font-size:.9rem;line-height:1.72;color:var(--muted)}
+
+/* ---------- 7. Dewan Pelatih ---------- */
+.coaches-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.coach-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .2s ease}
+.coach-card:hover{border-color:var(--line-strong)}
+.coach-media{aspect-ratio:4/5}
+.coach-media img{transition:transform .5s var(--ease)}
+.coach-card:hover .coach-media img{transform:scale(1.03)}
+.coach-body{padding:18px 20px 20px}
+.coach-index{display:block;margin-bottom:6px;font-size:.68rem;font-weight:600;letter-spacing:.12em;color:var(--muted)}
+.coach-body h3{margin:0 0 3px;font-family:var(--font-display);font-size:1.3rem;font-weight:600;line-height:1.25;color:var(--ink)}
+.coach-role{margin:0 0 10px;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-text)}
+.coach-exp{margin:0 0 8px;font-size:.78rem;color:var(--muted)}
+.coach-desc{margin:0;font-size:.88rem;line-height:1.68;color:var(--muted)}
+
+/* ---------- 8. Dokumentasi + filter + lightbox ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:0 26px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.filter-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:10px 1px 12px;margin-bottom:-1px;
+  border:0;border-bottom:2px solid transparent;background:transparent;
+  color:var(--muted);font-size:.85rem;font-weight:500;
+  transition:color .2s ease,border-color .2s ease;
+}
+.filter-btn:hover{color:var(--ink)}
+.filter-btn[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+.filter-btn .count{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:22px;height:19px;padding:0 5px;
+  border:1px solid var(--accent);border-radius:99px;background:var(--accent);
+  font-size:.66rem;font-weight:600;color:#fff;
+}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gallery-card{
+  display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;
+  border:1px solid var(--line);border-radius:var(--radius);color:inherit;
+  transition:border-color .2s ease,transform .25s var(--ease);
+}
+.gallery-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.gallery-card.is-hidden{display:none}
+.g-media{width:100%;aspect-ratio:4/3}
+.g-media img{transition:transform .5s var(--ease)}
+.gallery-card:hover .g-media img{transform:scale(1.04)}
+.g-info{display:flex;flex-direction:column;gap:3px;padding:13px 14px 15px}
+.g-cat{font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text)}
+.g-title{font-size:.86rem;font-weight:600;line-height:1.4;color:var(--ink)}
+
+.lightbox{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(6,6,8,.97);color:#fff}
+.lightbox::backdrop{background:rgba(0,0,0,.7)}
+.lightbox[open]{display:block}
+.lb-shell{display:flex;flex-direction:column;height:100%;padding:16px clamp(14px,3vw,32px) 22px}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lb-meta{display:flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#cbd5e1}
+.lb-count{font-weight:600;color:#fff}
+.lb-close{width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.25);border-radius:var(--radius-sm);background:transparent;color:#fff;transition:background-color .2s ease}
+.lb-close:hover{background:rgba(255,255,255,.12)}
+.lb-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 0 6px}
+.lb-figure{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:min(1080px,100%);min-width:0;margin:0}
+.lb-img-wrap{width:100%;min-height:300px;background:rgba(255,255,255,.05);border-radius:4px}
+.lb-img-wrap img{width:auto;max-width:100%;max-height:calc(100vh - 190px);height:auto;object-fit:contain;margin-inline:auto}
+.lb-img-wrap.is-missing::after{color:#cbd5e1}
+.lb-caption{display:flex;flex-direction:column;gap:3px;max-width:72ch;text-align:center}
+.lb-caption strong{font-size:.95rem;font-weight:600}
+.lb-caption span{font-size:.82rem;line-height:1.55;color:#cbd5e1}
+.lb-nav{width:42px;height:42px;flex:0 0 auto;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(0,0,0,.4);color:#fff;transition:background-color .2s ease}
+.lb-nav:hover{background:rgba(255,255,255,.14)}
+
+/* ---------- 9. Sekolah Mitra ---------- */
+.partners-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.partner-card{display:flex;gap:20px;align-items:flex-start;padding:24px;border:1px solid var(--line);border-radius:var(--radius)}
+.partner-logo{width:84px;height:84px;flex:0 0 auto;display:grid;place-items:center;border-radius:var(--radius-sm);background:transparent}
+.partner-logo img{width:100%;height:100%;object-fit:contain}
+.partner-logo.is-missing{background:var(--placeholder);border:1px dashed var(--line-strong)}
+.partner-loc{display:block;margin-bottom:4px;font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.partner-body h3{margin:0 0 8px;font-family:var(--font-display);font-size:1.4rem;font-weight:600;line-height:1.25;color:var(--ink)}
+.partner-body p{margin:0 0 12px;font-size:.9rem;line-height:1.72;color:var(--muted)}
+.partner-status{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;color:var(--ink-2)}
+.partner-status .icon{width:14px;height:14px;color:var(--accent-text)}
+.partner-cta{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px 30px;border:1px solid var(--line);border-radius:var(--radius)}
+.partner-cta h3{margin:0 0 6px;font-family:var(--font-display);font-size:1.45rem;font-weight:600;line-height:1.25;color:var(--ink)}
+.partner-cta p{margin:0;max-width:60ch;font-size:.92rem;line-height:1.7;color:var(--muted)}
+
+/* ---------- 10. Kontak ---------- */
+.contact-shell{border:1px solid var(--card-line);border-radius:var(--radius);padding:clamp(24px,3.4vw,44px)}
+.contact-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:30px}
+.contact-title{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(1.85rem,3.2vw,2.55rem);line-height:1.16;letter-spacing:-.01em;color:var(--ink)}
+.contact-title .accent{color:var(--accent-text)}
+.contact-head p{margin:0;font-size:.95rem;line-height:1.78;color:var(--muted)}
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.contact-card{display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--blue-card);transition:border-color .2s ease}
+.contact-card:hover{border-color:var(--line-strong)}
+.contact-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.contact-icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--accent-text)}
+.contact-num{font-size:.66rem;font-weight:600;letter-spacing:.12em;color:var(--muted)}
+.contact-card h3{margin:0 0 4px;font-size:1rem;font-weight:600;color:var(--ink)}
+.contact-value{margin:0 0 18px;font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
+.contact-go{display:inline-flex;align-items:center;gap:6px;margin-top:auto;font-size:.8rem;font-weight:600;color:var(--accent-text)}
+.contact-go .icon{width:14px;height:14px}
+
+/* ---------- 11. Footer ---------- */
+.site-footer{border-top:1px solid var(--line);padding-top:clamp(42px,5vw,62px)}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr) minmax(0,.8fr);gap:clamp(28px,4vw,56px);padding-bottom:40px}
+.footer-brand .logo-plate{margin-bottom:16px}
+.footer-brand h3{margin:0 0 10px;font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:var(--ink)}
+.footer-brand p{margin:0;max-width:44ch;font-size:.9rem;line-height:1.75;color:var(--muted)}
+.footer-col h4{margin:0 0 14px;font-size:.7rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-col a{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted);transition:color .2s ease}
+.footer-col a:hover{color:var(--accent-text)}
+.footer-col .icon{width:15px;height:15px}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:18px 0 22px;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted)}
+
+/* ---------- 12. Tombol musik & kembali ke atas ---------- */
+.music-fab,.to-top{
+  position:fixed;bottom:20px;z-index:220;
+  width:44px;height:44px;padding:0;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--bg);color:var(--ink);box-shadow:var(--shadow);
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,opacity .2s ease,transform .2s ease;
+}
+.music-fab{right:20px;bottom:20px}
+.to-top{right:20px;bottom:74px;opacity:0;pointer-events:none;transform:translateY(6px)}
+.to-top.is-visible{opacity:1;pointer-events:auto;transform:none}
+.music-fab:hover,.to-top:hover{border-color:var(--line-strong);color:var(--accent-text)}
+.music-fab .icon{width:19px;height:19px}
+.music-fab .ico-music-on{display:none}
+.music-fab.is-playing{background:var(--accent);border-color:var(--accent);color:#fff}
+.music-fab.is-playing .ico-music-off{display:none}
+.music-fab.is-playing .ico-music-on{display:block}
+.music-fab.is-loading{opacity:.6}
+
+/* ---------- 13. Responsif ---------- */
+@media (max-width:1024px){
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .coaches-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:980px){
+  .primary-nav{display:none}
+  .nav-toggle{display:grid}
+  .header-inner{gap:12px}
+  .header-actions{margin-left:auto}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-figure{margin:0 auto;max-width:440px}
+}
+@media (max-width:900px){
+  .about-grid{grid-template-columns:1fr}
+  .about-figure{max-width:600px}
+  .partners-grid{grid-template-columns:1fr}
+  .contact-head{grid-template-columns:1fr;align-items:start}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+}
+@media (max-width:780px){
+  .topbar{display:none}
+  .pillars-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .header-cta{display:none}
+  .coaches-grid{grid-template-columns:1fr}
+  .partner-card{flex-direction:column}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
+  .lb-prev{left:0}
+  .lb-next{right:0}
+  .lb-img-wrap img{max-height:calc(100vh - 230px)}
+  /* ruang bawah agar teks copyright tidak tertutup tombol musik & kembali ke atas */
+  .footer-bottom{padding-bottom:124px}
+}
+@media (max-width:540px){
+  .gallery-grid{grid-template-columns:1fr}
+  .filter-bar{gap:0 18px}
+  .footer-grid{grid-template-columns:1fr}
+  .brand-name{display:none}
+  .mobile-menu-head .brand-name{display:none}
+}
+@media (min-width:981px){.mobile-menu{display:none!important}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Langsung ke konten utama</a>
+
+<!-- ============================================================================
+     PANDUAN CEPAT MENGGANTI FOTO, LOGO, DAN LAGU (SEMUA DARI FILE LOKAL)
+
+     1) LOGO SSJ
+        File  : assets/images/logo/logo-ssj.jpeg
+        Dipakai: header, menu mobile, pojok kiri bawah foto hero, dan footer.
+        Cari  : "LOGO SSJ — HEADER", "LOGO SSJ — HERO", "LOGO SSJ — FOOTER".
+
+     2) FOTO HERO
+        File  : assets/images/hero/hero-athlete.jpg  (disarankan portrait 4:5)
+        Cari  : "FOTO HERO".
+
+     3) FOTO TENTANG SSJ
+        File  : assets/images/history/about-ssj.jpg  (disarankan landscape 4:3)
+        Cari  : "FOTO TENTANG SSJ".
+
+     4) FOTO PELATIH (6 foto)
+        File  : assets/images/coaches/coach-01.jpg s/d coach-06.jpg (portrait 4:5)
+        Cari  : "FOTO PELATIH 01" ... "FOTO PELATIH 06".
+
+     5) FOTO GALERI / DOKUMENTASI (10 foto, 5 kategori)
+        File  : assets/images/documentation/
+                training-01.jpg, training-02.jpg,              (Training)
+                championship-01.jpg, championship-02.jpg,      (Championship)
+                nasional-01.jpg, nasional-02.jpg,              (Kejuaraan Nasional)
+                school-01.jpg, school-02.jpg,                  (School Activities)
+                special-01.jpg, special-02.jpg                 (Special Events)
+                (semua landscape 4:3)
+        Cari  : "FOTO GALERI 01" ... "FOTO GALERI 10".
+
+     6) LOGO SEKOLAH MITRA (2 logo)
+        File  : assets/images/partners/mitra-kebon-baru-09.svg
+                assets/images/partners/mitra-tugu-3-cimanggis.svg
+        Cari  : "LOGO SEKOLAH MITRA 1" dan "LOGO SEKOLAH MITRA 2".
+
+     7) LAGU
+        File  : assets/music/langkah-juara.wav
+        Atau ubah nama file di <script> paling bawah, pada bagian
+        "LAGU LOKAL — GANTI DI SINI" (variabel MUSIC.src).
+
+     CARA TERMUDAH: timpa file lama dengan nama file yang sama, lalu muat ulang
+     halaman (Ctrl + F5). Jika nama file berbeda, ubah nilai src="..." / data-image="..."
+     pada elemen yang bersangkutan.
+     ============================================================================ -->
+
+<!-- ============ SVG ICON SPRITE ============ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></symbol>
+  <symbol id="i-music-off" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12M3 3l18 18"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L4 20.5l1.5-4A8.4 8.4 0 1 1 20.5 11.7Z"/><path d="M9.2 8.9c.3-.1.6 0 .8.4l.7 1.4c.1.3.1.6-.1.8l-.5.5c.5 1 1.3 1.8 2.3 2.3l.5-.5c.2-.2.5-.3.8-.1l1.4.7c.4.2.5.5.4.8-.2.9-1 1.5-2 1.5-3.6-.3-6.7-3.4-7-7 0-1 .6-1.8 1.5-2Z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.2a4.3 4.3 0 1 1-3.7-4.3v2.7a1.7 1.7 0 1 0 1.1 1.6V3h2.6c.5 2.2 2 3.7 4.5 4v2.7c-1.7 0-3.2-.5-4.5-1.4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.7c0 4.5 3 7.7 7.5 9.3 4.5-1.6 7.5-4.8 7.5-9.3V6L12 3Z"/><path d="m9 12 2.1 2.1L15.2 10"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4 4 10-10"/></symbol>
+</svg>
+
+<!-- ============ TOP BAR (tipis, informasi singkat) ============ -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span class="topbar-note">Pencak Silat &bull; Jakarta, Indonesia</span>
+    <div class="topbar-links">
+      <a href="https://www.instagram.com/silat_sport_jkt" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.tiktok.com/@silatsportjakarta" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER / NAVIGASI ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="Silat Sport Jakarta — kembali ke beranda">
+      <!-- LOGO SSJ — HEADER: timpa assets/images/logo/logo-ssj.jpeg -->
+      <span class="logo-plate logo-plate--sm"><img src="assets/images/logo/logo-ssj.jpeg" alt="Logo resmi Silat Sport Jakarta" width="108" height="102"></span>
+      <span class="brand-name">
+        <strong>Silat Sport Jakarta</strong>
+        <span>Pencak Silat &middot; Jakarta</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Navigasi utama">
+      <a href="#tentang" data-nav="tentang">Tentang</a>
+      <a href="#pelatih" data-nav="pelatih">Pelatih</a>
+      <a href="#galeri" data-nav="galeri">Galeri</a>
+      <a href="#mitra" data-nav="mitra">Mitra</a>
+      <a href="#kontak" data-nav="kontak">Kontak</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm header-cta" href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer">
+        <span>Gabung SSJ</span>
+        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg>
+      </a>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-controls="mobileMenu" aria-expanded="false">
+        <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MENU LAYAR PENUH (MOBILE / TABLET) ============ -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu navigasi" hidden>
+  <div class="mobile-menu-inner">
+    <div class="mobile-menu-head">
+      <a class="brand" href="#home" aria-label="Silat Sport Jakarta — beranda">
+        <!-- LOGO SSJ — MENU MOBILE: timpa assets/images/logo/logo-ssj.jpeg -->
+        <span class="logo-plate logo-plate--sm"><img src="assets/images/logo/logo-ssj.jpeg" alt="Logo resmi Silat Sport Jakarta" width="108" height="102"></span>
+        <span class="brand-name">
+          <strong>Silat Sport Jakarta</strong>
+          <span>Pencak Silat &middot; Jakarta</span>
+        </span>
+      </a>
+      <div class="mobile-menu-actions">
+        <button class="menu-close" id="menuClose" type="button" aria-label="Tutup menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu-nav" aria-label="Navigasi utama seluler">
+      <a href="#tentang" data-mobile-nav="tentang"><span class="mm-num">01</span><span class="mm-label">Tentang SSJ</span><span class="mm-arrow" aria-hidden="true">&rarr;</span></a>
+      <a href="#pelatih" data-mobile-nav="pelatih"><span class="mm-num">02</span><span class="mm-label">Dewan Pelatih</span><span class="mm-arrow" aria-hidden="true">&rarr;</span></a>
+      <a href="#galeri" data-mobile-nav="galeri"><span class="mm-num">03</span><span class="mm-label">Galeri Foto</span><span class="mm-arrow" aria-hidden="true">&rarr;</span></a>
+      <a href="#mitra" data-mobile-nav="mitra"><span class="mm-num">04</span><span class="mm-label">Sekolah Mitra</span><span class="mm-arrow" aria-hidden="true">&rarr;</span></a>
+      <a href="#kontak" data-mobile-nav="kontak"><span class="mm-num">05</span><span class="mm-label">Kontak</span><span class="mm-arrow" aria-hidden="true">&rarr;</span></a>
+    </nav>
+
+    <div class="mobile-menu-foot">
+      <a class="mm-contact" href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer">WhatsApp &middot; +62 896-7365-1810</a>
+      <div class="mm-bottom">
+        <span class="mm-copy">&copy; <span id="menuYear">2026</span> Silat Sport Jakarta</span>
+        <div class="mm-socials" aria-label="Kanal resmi SSJ">
+          <a href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp SSJ"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg></a>
+          <a href="https://www.instagram.com/silat_sport_jkt" target="_blank" rel="noopener noreferrer" aria-label="Instagram SSJ"><svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg></a>
+          <a href="https://www.tiktok.com/@silatsportjakarta" target="_blank" rel="noopener noreferrer" aria-label="TikTok SSJ"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"></use></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO / BERANDA ============ -->
+  <section class="hero" id="home" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span>Pencak Silat</span><span>&middot;</span><span>Jakarta, Indonesia</span></div>
+        <h1 class="hero-title" id="heroTitle"><span>Silat Sport</span><span class="accent">Jakarta</span></h1>
+        <p class="hero-tagline">Merawat warisan. Membentuk disiplin. Melahirkan juara.</p>
+        <p class="hero-desc">SSJ adalah ruang pembinaan pencak silat yang memadukan teknik, karakter, dan prestasi&mdash;dari latihan pertama di atas matras hingga melangkah ke gelanggang.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#galeri">
+            <span>Jelajahi Portofolio</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+          </a>
+          <a class="btn btn-secondary" href="#tentang">
+            <span>Tentang SSJ</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero-figure">
+        <!-- ===== FOTO HERO =====
+             Ganti foto: timpa file assets/images/hero/hero-athlete.jpg (portrait 4:5)
+             atau ubah nilai src di bawah ini. -->
+        <div class="media hero-media" data-fallback="Foto hero belum tersedia">
+          <img src="assets/images/hero/hero-athlete.jpg" alt="Atlet pencak silat dalam sikap pasang dengan seragam hitam dan sabuk merah" width="1280" height="1600" fetchpriority="high" decoding="async">
+        </div>
+        <!-- ===== LOGO SSJ — HERO (pojok kiri bawah foto) =====
+             Ganti logo: timpa file assets/images/logo/logo-ssj.jpeg -->
+        <span class="logo-plate logo-plate--md hero-logo">
+          <img src="assets/images/logo/logo-ssj.jpeg" alt="Logo Silat Sport Jakarta" width="122" height="115">
+        </span>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 01. TENTANG SSJ ============ -->
+  <section class="section" id="tentang" aria-labelledby="aboutTitle">
+    <div class="container">
+      <header class="section-head">
+        <div class="section-kicker"><span class="idx">01</span><span>Tentang SSJ</span></div>
+        <h2 class="section-title" id="aboutTitle">Bukan sekadar latihan.<br><span class="accent">Ini soal karakter.</span></h2>
+        <p class="section-lead">Silat Sport Jakarta berdiri di persimpangan tradisi dan sportivitas: menjaga akar pencak silat, sekaligus membuka jalan prestasi bagi generasi muda.</p>
+      </header>
+
+      <div class="about-grid">
+        <figure class="about-figure">
+          <!-- ===== FOTO TENTANG SSJ =====
+               Ganti foto: timpa file assets/images/history/about-ssj.jpg (landscape 4:3)
+               atau ubah nilai src di bawah ini. -->
+          <div class="media about-media" data-fallback="Foto tentang SSJ belum tersedia">
+            <img src="assets/images/history/about-ssj.jpg" alt="Suasana latihan pencak silat di aula dengan cahaya pagi" width="1280" height="960" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="about-caption">
+            <strong>Latihan. Disiplin. Hormat.</strong>
+            <span>Ruang tumbuh atlet dan karakter SSJ</span>
+          </figcaption>
+        </figure>
+
+        <div class="about-copy">
+          <span class="mini-label">Profil Singkat</span>
+          <h3>Rumah bagi pesilat yang ingin bertumbuh.</h3>
+          <p><strong>Silat Sport Jakarta (SSJ)</strong> adalah wadah pembinaan pencak silat yang berfokus pada penguatan teknik, karakter, dan prestasi. Kami percaya pencak silat bukan hanya olahraga bela diri, melainkan jalan membentuk pribadi yang tangguh, santun, dan bertanggung jawab.</p>
+          <p>Dari usia dini hingga pelajar, pembinaan dijalankan secara bertahap: fondasi gerak, pemahaman nilai, pengalaman bertanding, dan pendampingan di jenjang pendidikan. SSJ juga hadir di sekolah mitra untuk membawa pencak silat lebih dekat kepada generasi muda.</p>
+        </div>
+      </div>
+
+      <!-- Tiga pilar pembinaan: Visi, Misi, Tujuan -->
+      <div class="pillars-grid">
+        <article class="pillar">
+          <div class="pillar-top">
+            <span class="pillar-num">01 / Visi</span>
+            <span class="pillar-icon" aria-hidden="true"><svg class="icon"><use href="#i-eye"></use></svg></span>
+          </div>
+          <h3>Visi</h3>
+          <p>Menjadi wadah pembinaan pencak silat yang melahirkan atlet berprestasi dan generasi berkarakter di Jakarta serta sekitarnya.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-top">
+            <span class="pillar-num">02 / Misi</span>
+            <span class="pillar-icon" aria-hidden="true"><svg class="icon"><use href="#i-flag"></use></svg></span>
+          </div>
+          <h3>Misi</h3>
+          <p>Melatih teknik secara terstruktur, menanamkan disiplin dan sportivitas, serta membuka jalur prestasi dari usia dini hingga pelajar.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-top">
+            <span class="pillar-num">03 / Tujuan</span>
+            <span class="pillar-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span>
+          </div>
+          <h3>Tujuan</h3>
+          <p>Menyiapkan atlet yang siap berkompetisi, memperluas akses pembinaan lewat sekolah mitra, dan menjaga pencak silat tetap hidup di kalangan muda.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02. DEWAN PELATIH ============ -->
+  <section class="section" id="pelatih" aria-labelledby="coachesTitle">
+    <div class="container">
+      <header class="section-head">
+        <div class="section-kicker"><span class="idx">02</span><span>Dewan Pelatih</span></div>
+        <h2 class="section-title" id="coachesTitle">Enam peran.<br><span class="accent">Satu standar.</span></h2>
+        <p class="section-lead">Setiap atlet tumbuh melalui arahan yang jelas: teknik yang benar, mental yang siap, dan karakter yang terjaga. Enam peran pelatih menjadi tulang punggung pembinaan SSJ.</p>
+      </header>
+
+      <div class="coaches-grid">
+
+        <!-- ===== FOTO PELATIH 01 =====
+             Ganti foto: timpa assets/images/coaches/coach-01.jpg (portrait 4:5)
+             Ubah nama, peran, dan deskripsi pada teks di dalam .coach-body. -->
+        <article class="coach-card">
+          <div class="media coach-media" data-fallback="Foto pelatih belum tersedia">
+            <img src="assets/images/coaches/coach-01.jpg" alt="Pelatih kepala pencak silat SSJ" width="900" height="1125" loading="lazy" decoding="async">
+          </div>
+          <div class="coach-body">
+            <span class="coach-index">01</span>
+            <h3>Coach 01</h3>
+            <p class="coach-role">Pelatih Kepala</p>
+            <!-- Opsional, buka komentar ini bila ingin menampilkan pengalaman:
+            <p class="coach-exp">Pengalaman 12 tahun membina atlet</p> -->
+            <p class="coach-desc">Memimpin arah pembinaan, evaluasi atlet, dan strategi kejuaraan SSJ.</p>
+          </div>
+        </article>
+
+        <!-- ===== FOTO PELATIH 02 =====
+             Ganti foto: timpa assets/images/coaches/coach-02.jpg (portrait 4:5) -->
+        <article class="coach-card">
+          <div class="media coach-media" data-fallback="Foto pelatih belum tersedia">
+            <img src="assets/images/coaches/coach-02.jpg" alt="Pelatih tanding pencak silat SSJ" width="900" height="1125" loading="lazy" decoding="async">
+          </div>
+          <div class="coach-body">
+            <span class="coach-index">02</span>
+            <h3>Coach 02</h3>
+            <p class="coach-role">Pelatih Tanding</p>
+            <p class="coach-desc">Mengasah teknik serangan, pertahanan, taktik, dan mental bertanding atlet.</p>
+          </div>
+        </article>
+
+        <!-- ===== FOTO PELATIH 03 =====
+             Ganti foto: timpa assets/images/coaches/coach-03.jpg (portrait 4:5) -->
+        <article class="coach-card">
+          <div class="media coach-media" data-fallback="Foto pelatih belum tersedia">
+            <img src="assets/images/coaches/coach-03.jpg" alt="Pelatih seni pencak silat SSJ" width="900" height="1125" loading="lazy" decoding="async">
+          </div>
+          <div class="coach-body">
+            <span class="coach-index">03</span>
+            <h3>Coach 03</h3>
+            <p class="coach-role">Pelatih Seni</p>
+            <p class="coach-desc">Membina jurus, tunggal, ganda, dan regu dengan detail gerak serta rasa.</p>
+          </div>
+        </article>
+
+        <!-- ===== FOTO PELATIH 04 =====
+             Ganti foto: timpa assets/images/coaches/coach-04.jpg (portrait 4:5) -->
+        <article class="coach-card">
+          <div class="media coach-media" data-fallback="Foto pelatih belum tersedia">
+            <img src="assets/images/coaches/coach-04.jpg" alt="Pelatih fisik pencak silat SSJ" width="900" height="1125" loading="lazy" decoding="async">
+          </div>
+          <div class="coach-body">
+            <span class="coach-index">04</span>
+            <h3>Coach 04</h3>
+            <p class="coach-role">Pelatih Fisik</p>
+            <p class="coach-desc">Membangun kekuatan, kelincahan, fleksibilitas, dan ketahanan fisik atlet.</p>
+          </div>
+        </article>
+
+        <!-- ===== FOTO PELATIH 05 =====
+             Ganti foto: timpa assets/images/coaches/coach-05.jpg (portrait 4:5) -->
+        <article class="coach-card">
+          <div class="media coach-media" data-fallback="Foto pelatih belum tersedia">
+            <img src="assets/images/coaches/coach-05.jpg" alt="Pelatih usia dini pencak silat SSJ" width="900" height="1125" loading="lazy" decoding="async">
+          </div>
+          <div class="coach-body">
+            <span class="coach-index">05</span>
+            <h3>Coach 05</h3>
+            <p class="coach-role">Pelatih Usia Dini</p>
+            <p class="coach-desc">Menanamkan disiplin, keberanian, dan cinta pencak silat sejak usia dini.</p>
+          </div>
+        </article>
+
+        <!-- ===== FOTO PELATIH 06 =====
+             Ganti foto: timpa assets/images/coaches/coach-06.jpg (portrait 4:5) -->
+        <article class="coach-card">
+          <div class="media coach-media" data-fallback="Foto pelatih belum tersedia">
+            <img src="assets/images/coaches/coach-06.jpg" alt="Asisten pelatih pencak silat SSJ" width="900" height="1125" loading="lazy" decoding="async">
+          </div>
+          <div class="coach-body">
+            <span class="coach-index">06</span>
+            <h3>Coach 06</h3>
+            <p class="coach-role">Asisten Pelatih</p>
+            <p class="coach-desc">Mendampingi sesi latihan, pemanasan, dan kesiapan atlet di lapangan.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03. DOKUMENTASI / GALERI ============ -->
+  <section class="section" id="galeri" aria-labelledby="galeriTitle">
+    <div class="container">
+      <header class="section-head">
+        <div class="section-kicker"><span class="idx">03</span><span>Dokumentasi</span></div>
+        <h2 class="section-title" id="galeriTitle">Potret lapangan.<br><span class="accent">Bukan sekadar podium.</span></h2>
+        <p class="section-lead">Lima kategori dokumentasi&mdash;Training, Championship, Kejuaraan Nasional, School Activities, dan Special Events&mdash;dirangkum dalam satu galeri.</p>
+      </header>
+
+      <!-- Tombol filter kategori. Jumlah pada angka mengikuti jumlah foto di bawah. -->
+      <div class="filter-bar" id="galleryFilters" role="group" aria-label="Filter kategori dokumentasi">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true"><span>Semua</span><span class="count">10</span></button>
+        <button class="filter-btn" type="button" data-filter="training" aria-pressed="false"><span>Training</span><span class="count">2</span></button>
+        <button class="filter-btn" type="button" data-filter="championship" aria-pressed="false"><span>Championship</span><span class="count">2</span></button>
+        <button class="filter-btn" type="button" data-filter="nasional" aria-pressed="false"><span>Kejuaraan Nasional</span><span class="count">2</span></button>
+        <button class="filter-btn" type="button" data-filter="school" aria-pressed="false"><span>School Activities</span><span class="count">2</span></button>
+        <button class="filter-btn" type="button" data-filter="special" aria-pressed="false"><span>Special Events</span><span class="count">2</span></button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+
+        <!-- ===== FOTO GALERI 01 — Training =====
+             Ganti foto: timpa assets/images/documentation/training-01.jpg (landscape 4:3).
+             Judul & keterangan diubah pada data-title dan data-desc. -->
+        <button class="gallery-card" type="button"
+          data-category="training"
+          data-title="Fondasi Kuda-Kuda"
+          data-desc="Latihan rutin untuk membangun kuda-kuda, keseimbangan, dan kekuatan tungkai."
+          data-image="assets/images/documentation/training-01.jpg"
+          data-alt="Atlet berlatih kuda-kuda di matras hijau"
+          aria-label="Buka foto: Fondasi Kuda-Kuda (Training)">
+          <span class="media g-media" data-fallback="Foto belum tersedia">
+            <img src="assets/images/documentation/training-01.jpg" alt="Atlet berlatih kuda-kuda di matras hijau" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <span class="g-info"><span class="g-cat">Training</span><span class="g-title">Fondasi Kuda-Kuda</span></span>
+        </button>
+
+        <!-- ===== FOTO GALERI 02 — Championship =====
+             Ganti foto: timpa assets/images/documentation/championship-01.jpg -->
+        <button class="gallery-card" type="button"
+          data-category="championship"
+          data-title="Ketegangan Arena"
+          data-desc="Momen duel tanding di atas matras kejuaraan dengan sorot lampu arena."
+          data-image="assets/images/documentation/championship-01.jpg"
+          data-alt="Dua pesilat bertanding di arena kejuaraan"
+          aria-label="Buka foto: Ketegangan Arena (Championship)">
+          <span class="media g-media" data-fallback="Foto belum tersedia">
+            <img src="assets/images/documentation/championship-01.jpg" alt="Dua pesilat bertanding di arena kejuaraan" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <span class="g-info"><span class="g-cat">Championship</span><span class="g-title">Ketegangan Arena</span></span>
+        </button>
+
+        <!-- ===== FOTO GALERI 03 — Training =====
+             Ganti foto: timpa assets/images/documentation/training-02.jpg -->
+        <button class="gallery-card" type="button"
+          data-category="training"
+          data-title="Ledakan Tendangan"
+          data-desc="Latihan kecepatan dan akurasi tendangan secara berulang."
+          data-image="assets/images/documentation/training-02.jpg"
+          data-alt="Barisan atlet melakukan tendangan tinggi di aula latihan"
+          aria-label="Buka foto: Ledakan Tendangan (Training)">
+          <span class="media g-media" data-fallback="Foto belum tersedia">
+            <img src="assets/images/documentation/training-02.jpg" alt="Barisan atlet melakukan tendangan tinggi di aula latihan" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <span class="g-info"><span class="g-cat">Training</span><span class="g-title">Ledakan Tendangan</span></span>
+        </button>
+
+        <!-- ===== FOTO GALERI 04 — Championship =====
+             Ganti foto: timpa assets/images/documentation/championship-02.jpg -->
+        <button class="gallery-card" type="button"
+          data-category="championship"
+          data-title="Medali di Tangan"
+          data-desc="Perayaan kecil atas kerja keras dan keberanian di gelanggang."
+          data-image="assets/images/documentation/championship-02.jpg"
+          data-alt="Tangan mengangkat medali emas dengan pita merah"
+          aria-label="Buka foto: Medali di Tangan (Championship)">
+          <span class="media g-media" data-fallback="Foto belum tersedia">
+            <img src="assets/images/documentation/championship-02.jpg" alt="Tangan mengangkat medali emas dengan pita merah" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <span class="g-info"><span class="g-cat">Championship</span><span class="g-title">Medali di Tangan</span></span>
+        </button>
+
+        <!-- ===== FOTO GALERI 05 — Kejuaraan Nasional =====
+             Ganti foto: timpa assets/images/documentation/nasional-01.jpg (landscape 4:3).
+             Judul & keterangan diubah pada data-title dan data-desc. -->
+        <button class="gallery-card" type="button"
+          data-category="nasional"
+          data-title="Medali Emas Kejuaraan Nasional"
+          data-desc="Medali emas, sertifikat, dan trofi capaian atlet SSJ di kejuaraan tingkat nasional."
+          data-image="assets/images/documentation/nasional-01.jpg"
+          data-alt="Medali emas, sertifikat, dan trofi kejuaraan nasional pencak silat"
+          aria-label="Buka foto: Medali Emas Kejuaraan Nasional (Kejuaraan Nasional)">
+          <span class="media g-media" data-fallback="Foto belum tersedia">
+            <img src="assets/images/documentation/nasional-01.jpg" alt="Medali emas, sertifikat, dan trofi kejuaraan nasional pencak silat" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <span class="g-info"><span class="g-cat">Kejuaraan Nasional</span><span class="g-title">Medali Emas Kejuaraan Nasional</span></span>
+        </button>
+
+        <!-- ===== FOTO GALERI 06 — Kejuaraan Nasional =====
+             Ganti foto: timpa assets/images/documentation/nasional-02.jpg (landscape 4:3).
+             Judul & keterangan diubah pada data-title dan data-desc. -->
+        <button class="gallery-card" type="button"
+          data-category="nasional"
+          data-title="Tim SSJ di Arena Nasional"
+          data-desc="Kebersamaan atlet SSJ di gelanggang kejuaraan nasional."
+          data-image="assets/images/documentation/nasional-02.jpg"
+          data-alt="Tim atlet SSJ mengangkat tangan di arena kejuaraan nasional"
+          aria-label="Buka foto: Tim SSJ di Arena Nasional (Kejuaraan Nasional)">
+          <span class="media g-media" data-fallback="Foto belum tersedia">
+            <img src="assets/images/documentation/nasional-02.jpg" alt="Tim atlet SSJ mengangkat tangan di arena kejuaraan nasional" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <span class="g-info"><span class="g-cat">Kejuaraan Nasional</span><span class="g-title">Tim SSJ di Arena Nasional</span></span>
+        </button>
+
+        <!-- ===== FOTO GALERI 07 — School Activities =====
+             Ganti foto: timpa assets/images/documentation/school-01.jpg -->
+        <button class="gallery-card" type="button"
+          data-category="school"
+          data-title="Kelas di Halaman Sekolah"
+          data-desc="Siswa sekolah mitra menjalani latihan dasar pencak silat di halaman sekolah."
+          data-image="assets/images/documentation/school-01.jpg"
+          data-alt="Siswa berlatih pencak silat di halaman sekolah"
+          aria-label="Buka foto: Kelas di Halaman Sekolah (School Activities)">
+          <span class="media g-media" data-fallback="Foto belum tersedia">
+            <img src="assets/images/documentation/school-01.jpg" alt="Siswa berlatih pencak silat di halaman sekolah" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <span class="g-info"><span class="g-cat">School Activities</span><span class="g-title">Kelas di Halaman Sekolah</span></span>
+        </button>
+
+        <!-- ===== FOTO GALERI 08 — School Activities =====
+             Ganti foto: timpa assets/images/documentation/school-02.jpg -->
+        <button class="gallery-card" type="button"
+          data-category="school"
+          data-title="Menyematkan Sabuk Putih"
+          data-desc="Momen pembinaan karakter dan penghargaan atas langkah pertama."
+          data-image="assets/images/documentation/school-02.jpg"
+          data-alt="Pelatih mengikatkan sabuk putih pada siswa"
+          aria-label="Buka foto: Menyematkan Sabuk Putih (School Activities)">
+          <span class="media g-media" data-fallback="Foto belum tersedia">
+            <img src="assets/images/documentation/school-02.jpg" alt="Pelatih mengikatkan sabuk putih pada siswa" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <span class="g-info"><span class="g-cat">School Activities</span><span class="g-title">Menyematkan Sabuk Putih</span></span>
+        </button>
+
+        <!-- ===== FOTO GALERI 09 — Special Events =====
+             Ganti foto: timpa assets/images/documentation/special-01.jpg -->
+        <button class="gallery-card" type="button"
+          data-category="special"
+          data-title="Panggung Demonstrasi"
+          data-desc="Pencak silat sebagai seni pertunjukan yang memukau di atas panggung."
+          data-image="assets/images/documentation/special-01.jpg"
+          data-alt="Demonstrasi pencak silat di panggung dengan cahaya merah"
+          aria-label="Buka foto: Panggung Demonstrasi (Special Events)">
+          <span class="media g-media" data-fallback="Foto belum tersedia">
+            <img src="assets/images/documentation/special-01.jpg" alt="Demonstrasi pencak silat di panggung dengan cahaya merah" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <span class="g-info"><span class="g-cat">Special Events</span><span class="g-title">Panggung Demonstrasi</span></span>
+        </button>
+
+        <!-- ===== FOTO GALERI 10 — Special Events =====
+             Ganti foto: timpa assets/images/documentation/special-02.jpg -->
+        <button class="gallery-card" type="button"
+          data-category="special"
+          data-title="Malam Penghargaan"
+          data-desc="Apresiasi untuk proses panjang dan dedikasi seluruh tim."
+          data-image="assets/images/documentation/special-02.jpg"
+          data-alt="Piala, seragam, dan sabuk di meja penghargaan"
+          aria-label="Buka foto: Malam Penghargaan (Special Events)">
+          <span class="media g-media" data-fallback="Foto belum tersedia">
+            <img src="assets/images/documentation/special-02.jpg" alt="Piala, seragam, dan sabuk di meja penghargaan" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <span class="g-info"><span class="g-cat">Special Events</span><span class="g-title">Malam Penghargaan</span></span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04. SEKOLAH MITRA ============ -->
+  <section class="section" id="mitra" aria-labelledby="partnersTitle">
+    <div class="container">
+      <header class="section-head">
+        <div class="section-kicker"><span class="idx">04</span><span>Sekolah Mitra</span></div>
+        <h2 class="section-title" id="partnersTitle">Tumbuh bersama<br><span class="accent">sekolah.</span></h2>
+        <p class="section-lead">Pencak silat masuk ke ruang belajar. Bersama sekolah mitra, SSJ menghadirkan pembinaan yang terarah dan menyenangkan bagi pelajar.</p>
+      </header>
+
+      <div class="partners-grid">
+
+        <!-- ===== LOGO SEKOLAH MITRA 1 =====
+             Ganti logo: timpa assets/images/partners/mitra-kebon-baru-09.svg -->
+        <article class="partner-card">
+          <span class="media partner-logo" data-fallback="Logo belum tersedia">
+            <img src="assets/images/partners/mitra-kebon-baru-09.svg" alt="Logo SDN Kebon Baru 09" width="160" height="160" loading="lazy" decoding="async">
+          </span>
+          <div class="partner-body">
+            <span class="partner-loc">Jakarta</span>
+            <h3>SDN Kebon Baru 09</h3>
+            <p>Sekolah mitra program pencak silat pelajar. Dokumentasi latihan SSJ di lingkungan sekolah dipublikasikan melalui kanal resmi SSJ.</p>
+            <span class="partner-status"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Terdokumentasi di kanal resmi SSJ</span></span>
+          </div>
+        </article>
+
+        <!-- ===== LOGO SEKOLAH MITRA 2 =====
+             Ganti logo: timpa assets/images/partners/mitra-tugu-3-cimanggis.svg -->
+        <article class="partner-card">
+          <span class="media partner-logo" data-fallback="Logo belum tersedia">
+            <img src="assets/images/partners/mitra-tugu-3-cimanggis.svg" alt="Logo SDN Tugu 3 Cimanggis" width="160" height="160" loading="lazy" decoding="async">
+          </span>
+          <div class="partner-body">
+            <span class="partner-loc">Cimanggis, Depok</span>
+            <h3>SDN Tugu 3 Cimanggis</h3>
+            <p>Sekolah mitra pembinaan atlet usia sekolah. Atlet binaan meraih prestasi dan melanjutkan pendidikan ke SMPN 7 &amp; SMPN 8 Depok.</p>
+            <span class="partner-status"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Terdokumentasi di kanal resmi SSJ</span></span>
+          </div>
+        </article>
+
+        <article class="partner-cta">
+          <div>
+            <span class="mini-label">Sekolah Anda berikutnya?</span>
+            <h3>Bawa pencak silat ke sekolah Anda.</h3>
+            <p>Buka kolaborasi program pembinaan, ekskul, atau kegiatan pencak silat bersama SSJ.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer">
+            <span>Diskusi via WhatsApp</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05. KONTAK ============ -->
+  <section class="section" id="kontak" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="contact-shell">
+        <div class="contact-head">
+          <div>
+            <div class="section-kicker"><span class="idx">05</span><span>Kontak</span></div>
+            <h2 class="contact-title" id="contactTitle">Siap masuk<br><span class="accent">gelanggang?</span></h2>
+          </div>
+          <p>Ingin bergabung, mengundang SSJ ke sekolah Anda, atau berkolaborasi? Terhubung langsung melalui tiga kanal resmi berikut.</p>
+        </div>
+
+        <div class="contact-grid">
+          <a class="contact-card" href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer" aria-label="Hubungi Silat Sport Jakarta via WhatsApp">
+            <span class="contact-top">
+              <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#i-whatsapp"></use></svg></span>
+              <span class="contact-num">01</span>
+            </span>
+            <h3>WhatsApp</h3>
+            <span class="contact-value">+62 896-7365-1810</span>
+            <span class="contact-go"><span>Chat sekarang</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          </a>
+
+          <a class="contact-card" href="https://www.instagram.com/silat_sport_jkt" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram resmi Silat Sport Jakarta">
+            <span class="contact-top">
+              <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#i-instagram"></use></svg></span>
+              <span class="contact-num">02</span>
+            </span>
+            <h3>Instagram</h3>
+            <span class="contact-value">@silat_sport_jkt</span>
+            <span class="contact-go"><span>Lihat feed &amp; DM</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          </a>
+
+          <a class="contact-card" href="https://www.tiktok.com/@silatsportjakarta" target="_blank" rel="noopener noreferrer" aria-label="Buka TikTok resmi Silat Sport Jakarta">
+            <span class="contact-top">
+              <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#i-tiktok"></use></svg></span>
+              <span class="contact-num">03</span>
+            </span>
+            <h3>TikTok</h3>
+            <span class="contact-value">@silatsportjakarta</span>
+            <span class="contact-go"><span>Tonton dokumentasi</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer" aria-label="Footer Silat Sport Jakarta">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <!-- LOGO SSJ — FOOTER: timpa assets/images/logo/logo-ssj.jpeg -->
+        <span class="logo-plate logo-plate--lg"><img src="assets/images/logo/logo-ssj.jpeg" alt="Logo resmi Silat Sport Jakarta" width="155" height="147" loading="lazy"></span>
+        <h3>Silat Sport Jakarta</h3>
+        <p>Merawat warisan pencak silat, membentuk disiplin, dan melahirkan juara. Satu langkah di matras, satu langkah lebih dekat pada karakter.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="#tentang"><span>Tentang SSJ</span></a></li>
+          <li><a href="#pelatih"><span>Dewan Pelatih</span></a></li>
+          <li><a href="#galeri"><span>Dokumentasi</span></a></li>
+          <li><a href="#mitra"><span>Sekolah Mitra</span></a></li>
+          <li><a href="#kontak"><span>Kontak</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Terhubung</h4>
+        <ul>
+          <li><a href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span>WhatsApp</span></a></li>
+          <li><a href="https://www.instagram.com/silat_sport_jkt" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg><span>Instagram</span></a></li>
+          <li><a href="https://www.tiktok.com/@silatsportjakarta" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"></use></svg><span>TikTok</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> Silat Sport Jakarta (SSJ). Seluruh hak dilindungi.</span>
+      <span>Pencak Silat &bull; Jakarta, Indonesia</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ LAGU / MUSIK ============
+     GANTI LAGU: timpa file assets/music/langkah-juara.wav
+     atau ubah nama file pada variabel MUSIC.src di <script> paling bawah
+     (cari komentar "LAGU LOKAL — GANTI DI SINI").
+     Musik TIDAK berbunyi otomatis; pengunjung menekan tombol musik di kanan bawah. -->
+<audio id="ssjAudio" preload="none" loop></audio>
+<button class="music-fab" id="musicToggle" type="button" aria-label="Nyalakan musik" aria-pressed="false" title="Nyalakan musik">
+  <svg class="icon ico-music-off" aria-hidden="true"><use href="#i-music-off"></use></svg>
+  <svg class="icon ico-music-on" aria-hidden="true"><use href="#i-music"></use></svg>
+</button>
+
+<button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas">
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+</button>
+
+<!-- ============ LIGHTBOX GALERI ============ -->
+<dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+  <div class="lb-shell">
+    <div class="lb-top">
+      <div class="lb-meta">
+        <span class="lb-count" id="lbCount">01 / 08</span>
+        <span class="lb-cat" id="lbCat">Training</span>
+      </div>
+      <button class="lb-close" id="lbClose" type="button" aria-label="Tutup galeri">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Foto sebelumnya">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+      </button>
+      <figure class="lb-figure">
+        <div class="media lb-img-wrap" id="lbImgWrap" data-fallback="Foto belum tersedia">
+          <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+        </div>
+        <figcaption class="lb-caption">
+          <strong id="lbTitle">Judul dokumentasi</strong>
+          <span id="lbDesc">Keterangan dokumentasi.</span>
+        </figcaption>
+      </figure>
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Foto berikutnya">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* =========================================================
+   SILAT SPORT JAKARTA (SSJ) — JAVASCRIPT
+   ---------------------------------------------------------
+   Semua interaksi: menu mobile, filter galeri, lightbox,
+   tombol musik, dan kembali ke atas.
+   Konten foto/pelatih/galeri TIDAK di-render dari JavaScript,
+   semuanya ada langsung di HTML agar mudah diganti dari file lokal.
+   ========================================================= */
+(function(){
+  'use strict';
+
+  /* ---------------------------------------------------------
+     LAGU LOKAL — GANTI DI SINI
+     Timpa file assets/music/langkah-juara.wav, atau ubah src di bawah.
+     Format yang didukung browser: .mp3, .wav, .ogg, .m4a
+     --------------------------------------------------------- */
+  const MUSIC = {
+    src: 'assets/music/langkah-juara.wav',
+    volume: 0.6
+  };
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const pad = (num) => String(num).padStart(2, '0');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Tahun otomatis ---------- */
+  const currentYear = String(new Date().getFullYear());
+  const yearEl = $('#year');
+  const menuYearEl = $('#menuYear');
+  if (yearEl) yearEl.textContent = currentYear;
+  if (menuYearEl) menuYearEl.textContent = currentYear;
+
+  /* ---------- Foto gagal dimuat: tampilkan kotak "Foto belum tersedia" ---------- */
+  document.addEventListener('error', (event) => {
+    const el = event.target;
+    if (!el || el.tagName !== 'IMG') return;
+    const box = el.closest('.media');
+    if (box && !box.classList.contains('is-missing')) {
+      box.classList.add('is-missing');
+      el.setAttribute('aria-hidden', 'true');
+    }
+  }, true);
+
+  /* ---------- Menu layar penuh (mobile / tablet) ---------- */
+  const navToggle = $('#navToggle');
+  const mobileMenu = $('#mobileMenu');
+  const menuClose = $('#menuClose');
+
+  function setMobileMenu(open, restoreFocus){
+    if (!navToggle || !mobileMenu) return;
+    mobileMenu.hidden = !open;
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    document.body.classList.toggle('menu-open', open);
+    if (open) {
+      window.requestAnimationFrame(() => { if (menuClose) menuClose.focus({ preventScroll: true }); });
+    } else if (restoreFocus) {
+      navToggle.focus({ preventScroll: true });
+    }
+  }
+  if (navToggle && mobileMenu) {
+    navToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      setMobileMenu(mobileMenu.hidden, false);
+    });
+    if (menuClose) menuClose.addEventListener('click', () => setMobileMenu(false, true));
+    mobileMenu.addEventListener('click', (event) => {
+      if (event.target.closest('a[href^="#"]')) setMobileMenu(false, false);
+    });
+    mobileMenu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const focusables = $$('a[href], button:not([disabled])', mobileMenu).filter((el) => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !mobileMenu.hidden) setMobileMenu(false, true);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 980 && !mobileMenu.hidden) setMobileMenu(false, false);
+    });
+  }
+
+  /* ---------- Scroll: bayangan header & tombol kembali ke atas ---------- */
+  const header = $('#siteHeader');
+  const toTop = $('#toTop');
+  let scrollTicking = false;
+  function onScroll(){
+    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    if (header) header.classList.toggle('is-scrolled', scrollTop > 8);
+    if (toTop) toTop.classList.toggle('is-visible', scrollTop > 620);
+    scrollTicking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+  if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
+  onScroll();
+
+  /* ---------- Penanda menu aktif mengikuti posisi gulir ---------- */
+  (function setupActiveNav(){
+    const ids = ['tentang', 'pelatih', 'galeri', 'mitra', 'kontak'];
+    const links = $$('[data-nav], [data-mobile-nav]');
+    function mark(id){
+      links.forEach((link) => {
+        if (link.dataset.nav === id || link.dataset.mobileNav === id) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) mark(entry.target.id); });
+    }, { rootMargin: '-38% 0px -54% 0px', threshold: 0 });
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
+    const home = document.getElementById('home');
+    if (home) {
+      const topObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) links.forEach((link) => link.removeAttribute('aria-current'));
+        });
+      }, { rootMargin: '-10% 0px -70% 0px', threshold: 0 });
+      topObserver.observe(home);
+    }
+  })();
+
+  /* ---------- Galeri: filter kategori + lightbox ---------- */
+  const galleryGrid = $('#galleryGrid');
+  const filterBar = $('#galleryFilters');
+  const galleryCards = galleryGrid ? $$('.gallery-card', galleryGrid) : [];
+  const galleryItems = galleryCards.map((card) => ({
+    el: card,
+    category: card.dataset.category || '',
+    title: card.dataset.title || '',
+    desc: card.dataset.desc || '',
+    image: card.dataset.image || '',
+    alt: card.dataset.alt || ''
+  }));
+  let visibleGallery = galleryItems.slice();
+  let lbIndex = 0;
+
+  const lightbox = $('#lightbox');
+  const lbImg = $('#lbImg');
+  const lbImgWrap = $('#lbImgWrap');
+  const lbTitle = $('#lbTitle');
+  const lbDesc = $('#lbDesc');
+  const lbCat = $('#lbCat');
+  const lbCount = $('#lbCount');
+
+  function updateLightbox(animate){
+    const item = visibleGallery[lbIndex];
+    if (!item) return;
+    lbCat.textContent = item.category === 'training' ? 'Training'
+      : item.category === 'championship' ? 'Championship'
+      : item.category === 'nasional' ? 'Kejuaraan Nasional'
+      : item.category === 'school' ? 'School Activities'
+      : item.category === 'special' ? 'Special Events'
+      : item.category;
+    lbCount.textContent = pad(lbIndex + 1) + ' / ' + pad(visibleGallery.length);
+    lbTitle.textContent = item.title;
+    lbDesc.textContent = item.desc;
+
+    const applySrc = () => {
+      if (!lbImg || !lbImgWrap) return;
+      lbImgWrap.classList.remove('is-missing');
+      lbImg.removeAttribute('aria-hidden');
+      lbImg.src = item.image;
+      lbImg.alt = item.alt;
+    };
+    if (animate && !reducedMotion) {
+      const preload = new Image();
+      preload.onload = applySrc;
+      preload.onerror = applySrc;
+      preload.src = item.image;
+    } else {
+      applySrc();
+    }
+  }
+  function openLightbox(index){
+    if (!lightbox || !visibleGallery.length) return;
+    lbIndex = ((index % visibleGallery.length) + visibleGallery.length) % visibleGallery.length;
+    updateLightbox(false);
+    if (typeof lightbox.showModal === 'function') {
+      if (!lightbox.open) lightbox.showModal();
+    } else {
+      lightbox.setAttribute('open', '');
+    }
+    document.body.classList.add('lightbox-open');
+  }
+  function closeLightbox(){
+    if (!lightbox) return;
+    if (typeof lightbox.close === 'function' && lightbox.open) lightbox.close();
+    else lightbox.removeAttribute('open');
+    document.body.classList.remove('lightbox-open');
+  }
+  function stepLightbox(direction){
+    if (!visibleGallery.length) return;
+    lbIndex = (lbIndex + direction + visibleGallery.length) % visibleGallery.length;
+    updateLightbox(true);
+  }
+
+  galleryItems.forEach((item) => {
+    item.el.addEventListener('click', () => {
+      const pos = visibleGallery.indexOf(item);
+      if (pos >= 0) openLightbox(pos);
+    });
+  });
+
+  if (filterBar) {
+    filterBar.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-filter]');
+      if (!btn) return;
+      const filter = btn.dataset.filter;
+      visibleGallery = galleryItems.filter((item) => filter === 'all' || item.category === filter);
+      galleryItems.forEach((item) => item.el.classList.toggle('is-hidden', !visibleGallery.includes(item)));
+      $$('[data-filter]', filterBar).forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      lbIndex = 0;
+    });
+  }
+
+  if (lightbox) {
+    const lbClose = $('#lbClose');
+    const lbPrev = $('#lbPrev');
+    const lbNext = $('#lbNext');
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    if (lbPrev) lbPrev.addEventListener('click', () => stepLightbox(-1));
+    if (lbNext) lbNext.addEventListener('click', () => stepLightbox(1));
+    lightbox.addEventListener('click', (event) => { if (event.target === lightbox) closeLightbox(); });
+    lightbox.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); stepLightbox(-1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); stepLightbox(1); }
+    });
+    lightbox.addEventListener('close', () => document.body.classList.remove('lightbox-open'));
+    lightbox.addEventListener('cancel', () => document.body.classList.remove('lightbox-open'));
+  }
+
+  /* ---------- Musik: satu tombol ikon, tanpa autoplay ---------- */
+  (function musicPlayer(){
+    const audio = $('#ssjAudio');
+    const btn = $('#musicToggle');
+    if (!audio || !btn) return;
+
+    let loading = false;
+    audio.src = MUSIC.src;
+    audio.loop = true;
+    audio.volume = Math.min(1, Math.max(0, Number(MUSIC.volume) || 0.6));
+
+    function sync(){
+      const playing = !audio.paused && !audio.ended;
+      btn.classList.toggle('is-playing', playing);
+      btn.classList.remove('is-loading');
+      btn.setAttribute('aria-pressed', String(playing));
+      const label = playing ? 'Matikan musik' : 'Nyalakan musik';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    }
+
+    btn.addEventListener('click', () => {
+      if (loading) return;
+      if (audio.paused) {
+        loading = true;
+        btn.classList.add('is-loading');
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(() => { loading = false; sync(); }).catch(() => {
+            loading = false;
+            sync();
+            btn.title = 'Lagu belum dapat diputar';
+          });
+        } else {
+          loading = false;
+          sync();
+        }
+      } else {
+        audio.pause();
+        sync();
+      }
+    });
+
+    ['play', 'playing', 'pause', 'ended'].forEach((eventName) => audio.addEventListener(eventName, sync));
+    audio.addEventListener('error', () => {
+      loading = false;
+      sync();
+      btn.title = 'File lagu belum ditemukan';
+    });
+    sync();
+  })();
+
+})();
+</script>
+</body>
+</html>
