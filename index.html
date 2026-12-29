@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Silat Sport Jakarta (SSJ) — Tradisi, Disiplin, Juara</title>
+<title>Silat Sport Jakarta</title>
 <meta name="description" content="Portofolio resmi Silat Sport Jakarta (SSJ): profil, dewan pelatih, prestasi, dokumentasi, sekolah mitra, dan kontak pencak silat di Jakarta.">
 <meta name="author" content="Silat Sport Jakarta">
-<meta name="theme-color" content="#3B82F6">
+<meta name="theme-color" content="#8B1E2D">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&family=Source+Serif+4:wght@500;600;700&display=swap">
+<link rel="preload" as="image" href="assets/images/illustration/silat-hero.webp" type="image/webp">
 
 <script type="application/ld+json">
 {
@@ -30,7 +31,7 @@
   "@type": "SportsOrganization",
   "name": "Silat Sport Jakarta",
   "alternateName": "SSJ",
-  "description": "Organisasi pembinaan pencak silat di Jakarta yang berfokus pada tradisi, disiplin, karakter, dan prestasi.",
+  "description": "Organisasi pembinaan pencak silat Jakarta.",
   "sport": "Pencak Silat",
   "areaServed": "Jakarta, Indonesia",
   "sameAs": [
@@ -45,18 +46,23 @@
 /* =========================================================
    SILAT SPORT JAKARTA (SSJ) — GAYA HALAMAN
    ---------------------------------------------------------
+   IDENTITAS VISUAL
+   Burgundy #8B1E2D · Burgundy Dark #641421 · Charcoal #252525
+   Gold #C9A45C · Cream #F5F3EF · White #FFFFFF
+   Tombol Instagram, TikTok, dan WhatsApp memakai warna & logo
+   khas masing-masing platform.
    DAFTAR ISI
-   1.  Token warna & dasar — PALET BIRU (satu warna polos per bidang)
-   2.  Bidang berwarna & komponen umum (tombol, ikon, media, label bagian)
-   3.  Top bar & header
+   1.  Token warna & dasar
+   2.  Komponen umum + tombol sosial brand
+   3.  Header & navigasi
    4.  Menu layar penuh (mobile/tablet)
-   5.  Hero
+   5.  Hero + ilustrasi pencak silat
    6.  Tentang SSJ
    7.  Dewan Pelatih
    8.  Dokumentasi + filter + lightbox
    9.  Sekolah Mitra
    10. Kontak
-   11. Footer
+   11. Footer + ornamen silat
    12. Tombol musik, kembali ke atas
    13. Responsif & aksesibilitas
    ========================================================= */
@@ -70,56 +76,45 @@
   --container:1200px;
   --gutter:clamp(18px,4vw,40px);
   --section-y:clamp(56px,6.4vw,92px);
-  --radius:8px;
-  --radius-sm:6px;
+  --radius:10px;
+  --radius-sm:8px;
   --ease:cubic-bezier(.2,.6,.3,1);
 
-  /* =======================================================
-     PALET BIRU — SATU WARNA POLOS PER BIDANG (TANPA GRADIEN)
-     Top bar                : #3B82F6  (biru)
-     Header + menu + footer : #93C5FD  (biru muda)
-     Semua kartu/tabel      : #EFF6FF  (biru sangat muda)
-     Latar isi halaman      : #FFFFFF  (putih)
-     ======================================================= */
-  --blue-top:#3B82F6;                      /* top bar */
-  --blue-soft:#93C5FD;                     /* header, menu mobile, footer */
-  --blue-card:#EFF6FF;                     /* semua kartu/tabel */
+  /* Palet identitas SSJ */
+  --burgundy:#8B1E2D;
+  --burgundy-dark:#641421;
+  --burgundy-deep:#4A0F18;
+  --charcoal:#252525;
+  --charcoal-2:#333333;
+  --gold:#C9A45C;
+  --gold-light:#E4CB94;
+  --gold-dark:#A27C39;
+  --gold-ink:#86652B;          /* emas pekat untuk teks kecil di latar terang */
+  --cream:#F5F3EF;
+  --white:#ffffff;
 
-  /* Teks & garis di atas bidang biru muda #93C5FD (header, menu, footer) */
-  --on-soft:#0f172a;
-  --on-soft-2:#1e293b;
-  --on-soft-mute:#1e3a5f;
-  --on-soft-accent:#1e3a8a;
-  --on-soft-line:rgba(15,23,42,.16);
-  --on-soft-line-strong:rgba(15,23,42,.42);
-  --on-soft-fill:rgba(15,23,42,.07);
+  /* Warna khas platform media sosial */
+  --ig-1:#FEDA77; --ig-2:#F58529; --ig-3:#DD2A7B; --ig-4:#8134AF; --ig-5:#515BD4;
+  --tiktok:#111111; --tiktok-cyan:#25F4EE; --tiktok-pink:#FE2C55;
+  --wa:#25D366; --wa-dark:#1DA851;
 
-  /* Teks & garis di atas top bar biru #3B82F6 */
-  --on-top:#ffffff;
-  --on-top-soft:rgba(255,255,255,.92);
-  --on-top-line:rgba(255,255,255,.28);
-  --on-top-fill:rgba(255,255,255,.16);
-
-  /* Aksen biru untuk elemen di atas latar putih */
-  --accent:#2563EB;
-  --accent-hover:#1D4ED8;
-  --accent-text:#1D4ED8;
-
-  /* Garis tepi kartu/tabel #EFF6FF agar tetap terlihat di atas latar putih */
-  --card-line:#BFDBFE;
-  --card-line-strong:#60A5FA;
-
-  /* Latar halaman: putih murni (tanpa mode gelap) */
-  --bg:#ffffff;
-  --placeholder:#f5f6f7;
-  --hover:rgba(16,24,40,.045);
-  --ink:#101828;
-  --ink-2:#344054;
-  --muted:#5d6878;
-  --line:#e3e7ec;
-  --line-strong:#c5ccd6;
-  --shadow:0 8px 24px rgba(16,24,40,.08);
-  --logo-border:rgba(15,23,42,.2);
+  /* Permukaan & teks */
+  --bg:#F5F3EF;                /* cream — latar utama */
+  --bg-white:#ffffff;          /* putih — latar section berselang */
+  --ink:#252525;
+  --ink-2:#3F3A35;
+  --muted:#6C6459;
+  --line:rgba(37,37,37,.12);
+  --line-strong:rgba(37,37,37,.30);
+  --accent:#8B1E2D;
+  --accent-hover:#641421;
+  --accent-text:#8B1E2D;
+  --placeholder:#ECE8E1;
+  --hover:rgba(139,30,45,.06);
+  --shadow:0 16px 38px -20px rgba(37,37,37,.42);
+  --shadow-soft:0 8px 22px -14px rgba(37,37,37,.28);
+  --focus-ring:#8B1E2D;
+  --logo-border:rgba(201,164,92,.42);
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -152,72 +147,22 @@ button:not(:disabled){cursor:pointer}
 h1,h2,h3,h4,p,figure,blockquote{margin-top:0}
 ul{margin:0;padding:0}
 [hidden]{display:none!important}
-::selection{background:var(--accent);color:#fff}
-:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;border-radius:4px}
+::selection{background:var(--gold);color:var(--charcoal)}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px;border-radius:4px}
 
 .container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
-.skip-link{position:fixed;top:10px;left:10px;z-index:1000;padding:10px 16px;border-radius:var(--radius-sm);background:var(--accent);color:#fff;font-weight:600;font-size:.85rem;transform:translateY(-160%);transition:transform .2s ease}
+.skip-link{position:fixed;top:10px;left:10px;z-index:1000;padding:10px 16px;border-radius:var(--radius-sm);background:var(--gold);color:var(--charcoal);font-weight:600;font-size:.85rem;transform:translateY(-160%);transition:transform .2s ease}
 .skip-link:focus{transform:translateY(0)}
 
-/* ---------- 2. Komponen umum ---------- */
+/* ---------- 2. Komponen umum + tombol sosial brand ---------- */
 .icon{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .icon--sm{width:14px;height:14px}
+.brand-icon{width:18px;height:18px;flex:0 0 auto;display:block;fill:currentColor;stroke:none}
 
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  height:46px;padding:0 20px;
-  border:1px solid transparent;border-radius:var(--radius-sm);
-  font-size:.88rem;font-weight:600;letter-spacing:.01em;line-height:1;white-space:nowrap;
-  transition:background-color .2s ease,border-color .2s ease,color .2s ease;
-}
-.btn .icon{width:16px;height:16px}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
-.btn-secondary{background:transparent;border-color:var(--line-strong);color:var(--ink)}
-.btn-secondary:hover{border-color:var(--ink);background:var(--hover)}
-.btn-sm{height:38px;padding:0 15px;font-size:.8rem}
-
-/* ---------- Bidang berwarna: SATU WARNA POLOS PER BIDANG ----------
-   1) Top bar                     : biru #3B82F6, teks putih.
-   2) Header, menu mobile, footer : biru muda #93C5FD, teks gelap.
-   3) Semua kartu/tabel           : biru sangat muda #EFF6FF, teks gelap.
-   Tiap bidang memakai satu warna latar polos (tanpa gradien) dan token
-   teks/garisnya diganti otomatis agar tetap kontras. */
-.topbar{
-  background:var(--blue-top);
-  color:var(--on-top);
-  --muted:var(--on-top-soft);
-  --line:var(--on-top-line);
-  --line-strong:rgba(255,255,255,.55);
-  --hover:var(--on-top-fill);
-}
-.site-header,.mobile-menu,.site-footer{
-  background:var(--blue-soft);
-  color:var(--on-soft);
-  --ink:var(--on-soft);
-  --ink-2:var(--on-soft-2);
-  --muted:var(--on-soft-mute);
-  --line:var(--on-soft-line);
-  --line-strong:var(--on-soft-line-strong);
-  --accent-text:var(--on-soft-accent);
-  --hover:var(--on-soft-fill);
-  --placeholder:var(--on-soft-fill);
-}
-.pillar,.coach-card,.gallery-card,.partner-card,.partner-cta,.contact-card{
-  background:var(--blue-card);
-  --line:var(--card-line);
-  --line-strong:var(--card-line-strong);
-}
-.contact-shell{background:var(--bg)}
-
-/* Tombol utama di header (di atas biru muda): biru tua dengan teks putih */
-.site-header .btn-primary{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
-.site-header .btn-primary:hover{background:#1E40AF;border-color:#1E40AF}
-
-/* Wadah media: gambar selalu rapi, dan bila file hilang tampil keterangan */
+/* Wadah media: gambar selalu mengisi kotak dengan rapi, dan bila file hilang tampil keterangan */
 .media{position:relative;display:block;overflow:hidden;background:var(--placeholder)}
-.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .media.is-missing{display:flex;align-items:center;justify-content:center;border:1px dashed var(--line-strong)}
 .media.is-missing img{display:none}
 .media.is-missing::after{
@@ -226,6 +171,64 @@ ul{margin:0;padding:0}
   font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
   color:var(--muted);
 }
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:46px;padding:0 22px;
+  border:1px solid transparent;border-radius:999px;
+  font-size:.88rem;font-weight:600;letter-spacing:.01em;line-height:1;white-space:nowrap;
+  transition:background-color .22s ease,border-color .22s ease,color .22s ease,transform .25s var(--ease),box-shadow .25s var(--ease);
+}
+.btn .icon{width:16px;height:16px}
+.btn-primary{background:var(--burgundy);border-color:var(--burgundy);color:#fff;box-shadow:0 12px 24px -16px rgba(139,30,45,.8)}
+.btn-primary:hover{background:var(--burgundy-dark);border-color:var(--burgundy-dark);color:#fff;transform:translateY(-2px)}
+.btn-secondary{background:transparent;border-color:rgba(139,30,45,.38);color:var(--burgundy)}
+.btn-secondary:hover{border-color:var(--burgundy);background:var(--burgundy);color:#fff;transform:translateY(-2px)}
+.btn-sm{height:38px;padding:0 15px;font-size:.8rem}
+
+/* Tombol media sosial — pill, ikon di kiri, tinggi konsisten */
+.social-btn{
+  --sb-h:46px;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:var(--sb-h);padding:0 22px;
+  border:1px solid transparent;border-radius:999px;
+  font-family:var(--font-body);font-size:.88rem;font-weight:600;letter-spacing:.01em;line-height:1;
+  color:#fff;white-space:nowrap;text-decoration:none;cursor:pointer;
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease),background-color .25s ease,border-color .25s ease,filter .25s ease;
+  will-change:transform;
+}
+.social-btn .brand-icon{width:20px;height:20px}
+.social-btn:hover{transform:translateY(-2px) scale(1.03)}
+.social-btn:active{transform:translateY(0) scale(.99)}
+.social-btn--instagram{
+  background:linear-gradient(45deg,var(--ig-1) 0%,var(--ig-2) 18%,var(--ig-3) 52%,var(--ig-4) 78%,var(--ig-5) 100%);
+  box-shadow:0 12px 24px -14px rgba(221,42,123,.7);
+}
+.social-btn--instagram:hover{
+  filter:saturate(1.08) brightness(1.05);
+  box-shadow:0 16px 30px -14px rgba(221,42,123,.85),0 0 0 3px rgba(221,42,123,.16);
+}
+.social-btn--tiktok{
+  background:linear-gradient(180deg,#1B1B1B 0%,#0B0B0B 100%);
+  border-color:rgba(255,255,255,.16);
+  box-shadow:0 12px 24px -16px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.social-btn--tiktok:hover{
+  background:linear-gradient(180deg,#232323 0%,#0D0D0D 100%);
+  border-color:rgba(255,255,255,.36);
+  box-shadow:0 16px 28px -16px rgba(0,0,0,.9),-5px 0 16px -7px rgba(37,244,238,.5),5px 0 16px -7px rgba(254,44,85,.5);
+}
+.social-btn--whatsapp{
+  background:var(--wa);
+  box-shadow:0 12px 24px -14px rgba(37,211,102,.75);
+}
+.social-btn--whatsapp:hover{
+  background:var(--wa-dark);
+  box-shadow:0 16px 30px -14px rgba(37,211,102,.9),0 0 0 3px rgba(37,211,102,.18);
+}
+.social-btn--sm{--sb-h:38px;padding:0 16px;gap:8px;font-size:.8rem}
+.social-btn--sm .brand-icon{width:16px;height:16px}
+.social-btn--block{width:100%}
 
 /* Logo SSJ: gambar asli berlatar hitam, dipotong rapi agar hanya logo yang tampak */
 .logo-plate{
@@ -241,14 +244,15 @@ ul{margin:0;padding:0}
 .logo-plate--lg img{width:155px;margin-top:5px}
 
 /* Label bagian */
-.section{position:relative;padding-block:var(--section-y);border-top:1px solid var(--line);background:var(--bg)}
+.section{position:relative;padding-block:var(--section-y);border-top:1px solid var(--line);background:var(--bg-white)}
+.section--cream,#pelatih,#mitra{background:var(--bg)}
 .section-head{margin-bottom:clamp(28px,3.4vw,44px)}
 .section-kicker{
   display:flex;align-items:center;gap:10px;margin-bottom:14px;
   font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);
 }
 .section-kicker .idx{color:var(--accent-text)}
-.section-kicker::after{content:"";width:26px;height:1px;background:var(--line-strong)}
+.section-kicker::after{content:"";width:26px;height:1px;background:var(--gold)}
 .section-title{
   margin:0 0 14px;
   font-family:var(--font-display);font-weight:600;
@@ -256,23 +260,24 @@ ul{margin:0;padding:0}
 }
 .section-title .accent{color:var(--accent-text)}
 .section-lead{margin:0;max-width:64ch;font-size:1rem;line-height:1.75;color:var(--muted)}
-.mini-label{display:block;margin-bottom:10px;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+.mini-label{display:block;margin-bottom:10px;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink)}
 
-/* ---------- 3. Top bar & header (top bar #3B82F6, header #93C5FD) ---------- */
-.topbar{border-bottom:1px solid var(--line);font-size:.74rem;color:var(--muted)}
-.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:34px}
-.topbar-note{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:500}
-.topbar-note::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--on-top)}
-.topbar-links{display:flex;align-items:center;gap:18px}
-.topbar-links a{font-weight:500;white-space:nowrap;transition:color .2s ease}
-.topbar-links a:hover{color:#DBEAFE}
-
+/* ---------- 3. Header & navigasi ---------- */
 .site-header{
   position:sticky;top:0;z-index:200;
-  border-bottom:1px solid var(--line);
+  background:var(--burgundy);
+  color:#fff;
+  border-bottom:1px solid rgba(201,164,92,.42);
+  --ink:#ffffff;
+  --ink-2:rgba(255,255,255,.9);
+  --muted:rgba(255,255,255,.76);
+  --line:rgba(255,255,255,.16);
+  --line-strong:rgba(255,255,255,.42);
+  --hover:rgba(255,255,255,.1);
+  --focus-ring:var(--gold-light);
   transition:background-color .25s var(--ease),box-shadow .25s var(--ease);
 }
-.site-header.is-scrolled{box-shadow:var(--shadow)}
+.site-header.is-scrolled{box-shadow:0 12px 30px -14px rgba(37,37,37,.55)}
 .header-inner{display:flex;align-items:center;gap:20px;min-height:70px}
 .brand{display:flex;align-items:center;gap:11px;flex:0 0 auto;min-width:0}
 .brand-name{display:flex;flex-direction:column;line-height:1.15;min-width:0}
@@ -285,11 +290,12 @@ ul{margin:0;padding:0}
   font-size:.85rem;font-weight:500;color:var(--ink-2);white-space:nowrap;
   transition:color .2s ease;
 }
-.primary-nav a:hover{color:var(--ink)}
-.primary-nav a[aria-current="true"]{color:var(--ink);font-weight:600}
-.primary-nav a[aria-current="true"]::after{content:"";position:absolute;left:11px;right:11px;bottom:2px;height:2px;background:var(--on-soft-accent)}
+.primary-nav a:hover{color:#fff}
+.primary-nav a[aria-current="true"]{color:#fff;font-weight:600}
+.primary-nav a[aria-current="true"]::after{content:"";position:absolute;left:11px;right:11px;bottom:2px;height:2px;border-radius:2px;background:var(--gold)}
 
 .header-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.header-socials{display:flex;align-items:center;gap:8px}
 .icon-btn{
   width:38px;height:38px;padding:0;display:grid;place-items:center;
   border:1px solid var(--line);border-radius:var(--radius-sm);
@@ -307,13 +313,14 @@ ul{margin:0;padding:0}
   position:fixed;inset:0;z-index:500;
   display:flex;overflow-y:auto;overscroll-behavior:contain;
   background:#FFFFFF;
-  color:#172033;
-  --ink:#172033;
-  --ink-2:#334155;
-  --muted:#64748B;
-  --line:#E2E8F0;
-  --line-strong:#CBD5E1;
-  --hover:#F1F5F9;
+  color:var(--charcoal);
+  --ink:var(--charcoal);
+  --ink-2:#3F3A35;
+  --muted:#6C6459;
+  --line:#E7E2DA;
+  --line-strong:#D4CEC4;
+  --hover:#F5F3EF;
+  --accent-text:var(--burgundy);
   animation:menuIn .22s var(--ease) both;
 }
 .mobile-menu[hidden]{display:none!important}
@@ -347,21 +354,29 @@ ul{margin:0;padding:0}
 .mobile-menu-foot{margin-top:auto;padding-top:36px;display:flex;flex-direction:column;gap:14px}
 .mm-contact{width:fit-content;font-size:.86rem;font-weight:600;color:var(--ink)}
 .mm-contact:hover{color:var(--accent-text)}
-.mm-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)}
+.mm-bottom{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding-top:16px;border-top:1px solid var(--line)}
 .mm-copy{font-size:.72rem;color:var(--muted)}
-.mm-socials{display:flex;gap:8px}
-.mm-socials a{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--ink-2);transition:border-color .2s ease,color .2s ease}
-.mm-socials a:hover{border-color:var(--line-strong);color:var(--accent-text)}
-.mm-socials .icon{width:18px;height:18px}
+.mm-socials{display:grid;gap:9px}
+.mm-socials .social-btn{width:100%}
 
-/* ---------- 5. Hero ---------- */
-.hero{padding:clamp(38px,5vw,68px) 0 clamp(48px,5.6vw,80px);background:var(--bg)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,64px);align-items:center}
+/* ---------- 5. Hero + ilustrasi pencak silat ---------- */
+.hero{position:relative;padding:clamp(36px,4.8vw,66px) 0 clamp(52px,5.8vw,86px);background:var(--bg);overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(56% 68% at 84% 44%, rgba(139,30,45,.11), transparent 70%),
+    radial-gradient(42% 52% at 6% 8%, rgba(201,164,92,.18), transparent 72%);
+}
+.hero::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(201,164,92,.55) 18%,rgba(201,164,92,.55) 82%,transparent);
+}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,64px);align-items:center}
 .hero-kicker{
   display:inline-flex;align-items:center;gap:10px;margin-bottom:20px;
-  font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-text);
+  font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--burgundy);
 }
-.hero-kicker::before{content:"";width:26px;height:2px;background:var(--accent)}
+.hero-kicker::before{content:"";width:26px;height:2px;background:var(--gold)}
 /* Judul besar memakai Michroma — huruf kotak-lebar yang menyerupai tulisan pada logo SSJ */
 .hero-title{
   margin:0 0 22px;
@@ -378,42 +393,80 @@ ul{margin:0;padding:0}
 }
 .hero-desc{margin:0 0 30px;max-width:56ch;font-size:1rem;line-height:1.78;color:var(--muted)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
-.hero-figure{position:relative;margin:0;width:100%;max-width:480px;margin-left:auto}
-.hero-media{aspect-ratio:4/5;border-radius:var(--radius);border:1px solid var(--line)}
-/* LOGO SSJ DI POJOK KIRI BAWAH FOTO HERO — satu-satunya elemen di atas foto */
-.hero-logo{position:absolute;left:14px;bottom:14px;z-index:2;border:1px solid rgba(255,255,255,.22);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+
+.hero-figure{position:relative;margin:0;width:100%;max-width:540px;margin-left:auto}
+.hero-figure::before{
+  content:"";position:absolute;left:-16px;top:-16px;right:26px;bottom:46px;
+  border:1px solid rgba(201,164,92,.6);border-radius:20px;pointer-events:none;
+}
+.hero-art{
+  position:relative;z-index:1;aspect-ratio:5/6;border-radius:16px;overflow:hidden;
+  background:var(--burgundy-dark);
+  border:1px solid rgba(201,164,92,.55);
+  box-shadow:0 34px 64px -34px rgba(37,37,37,.6),0 2px 0 rgba(255,255,255,.06) inset;
+}
+.hero-art > img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.hero-art::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(135deg, rgba(20,6,9,.72) 0%, rgba(20,6,9,.34) 24%, rgba(20,6,9,0) 46%),
+    linear-gradient(0deg, rgba(20,6,9,.42) 0%, rgba(20,6,9,0) 26%);
+}
+.hero-art-caption{position:absolute;z-index:2;left:22px;top:20px;max-width:64%;color:#fff;pointer-events:none}
+.hero-art-caption::before{content:"";display:block;width:34px;height:2px;background:var(--gold);margin-bottom:11px}
+.hero-art-caption strong{
+  display:block;font-family:var(--font-logo);font-weight:400;
+  font-size:clamp(.6rem,1.02vw,.76rem);letter-spacing:.15em;line-height:1.55;
+  text-transform:uppercase;color:var(--gold-light);
+}
+.hero-art-caption span{
+  display:block;margin-top:3px;
+  font-family:var(--font-display);font-size:clamp(.72rem,1.08vw,.92rem);
+  letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.9);
+}
+/* LOGO SSJ DI POJOK KIRI BAWAH ILUSTRASI HERO */
+.hero-logo{position:absolute;left:14px;bottom:14px;z-index:3;border:1px solid rgba(255,255,255,.26);box-shadow:0 8px 20px rgba(0,0,0,.45)}
 
 /* ---------- 6. Tentang SSJ ---------- */
 .about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:start}
 .about-figure{margin:0}
-.about-media{aspect-ratio:4/3;border-radius:var(--radius);border:1px solid var(--line)}
-.about-caption{display:flex;flex-direction:column;gap:2px;margin-top:14px;padding-left:12px;border-left:2px solid var(--accent);font-size:.82rem;line-height:1.5;color:var(--muted)}
+.about-media-wrap{position:relative}
+.about-media{aspect-ratio:4/3;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+.about-caption{display:flex;flex-direction:column;gap:2px;margin-top:14px;padding-left:12px;border-left:2px solid var(--gold);font-size:.82rem;line-height:1.5;color:var(--muted)}
 .about-caption strong{font-size:.86rem;font-weight:600;color:var(--ink)}
 .about-copy h3{margin:0 0 16px;font-family:var(--font-display);font-weight:600;font-size:clamp(1.45rem,2.2vw,1.85rem);line-height:1.28;color:var(--ink)}
 .about-copy p{margin:0 0 14px;font-size:.96rem;line-height:1.8;color:var(--ink-2)}
 .about-copy p:last-child{margin-bottom:0}
 
 .pillars-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,52px)}
-.pillar{border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px 28px;transition:border-color .2s ease}
-.pillar:hover{border-color:var(--line-strong)}
+.pillar{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px 28px;
+  color:var(--ink);box-shadow:var(--shadow-soft);
+  transition:border-color .22s ease,transform .25s var(--ease),box-shadow .25s var(--ease);
+}
+.pillar:hover{border-color:rgba(201,164,92,.75);transform:translateY(-3px);box-shadow:var(--shadow)}
 .pillar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.pillar-num{font-size:.68rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-.pillar-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--radius-sm);background:#ffffff;color:var(--accent-text)}
+.pillar-num{font-size:.68rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-ink)}
+.pillar-icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(201,164,92,.45);border-radius:var(--radius-sm);background:var(--cream);color:var(--burgundy)}
 .pillar-icon .icon{width:17px;height:17px}
 .pillar h3{margin:0 0 8px;font-size:1.05rem;font-weight:600;color:var(--ink)}
 .pillar p{margin:0;font-size:.9rem;line-height:1.72;color:var(--muted)}
 
 /* ---------- 7. Dewan Pelatih ---------- */
 .coaches-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.coach-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .2s ease}
-.coach-card:hover{border-color:var(--line-strong)}
+.coach-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  color:var(--ink);box-shadow:var(--shadow-soft);
+  transition:border-color .22s ease,transform .25s var(--ease),box-shadow .25s var(--ease);
+}
+.coach-card:hover{border-color:rgba(201,164,92,.75);transform:translateY(-3px);box-shadow:var(--shadow)}
 .coach-media{aspect-ratio:4/5}
 .coach-media img{transition:transform .5s var(--ease)}
 .coach-card:hover .coach-media img{transform:scale(1.03)}
 .coach-body{padding:18px 20px 20px}
-.coach-index{display:block;margin-bottom:6px;font-size:.68rem;font-weight:600;letter-spacing:.12em;color:var(--muted)}
+.coach-index{display:block;margin-bottom:6px;font-size:.68rem;font-weight:600;letter-spacing:.12em;color:var(--gold-ink)}
 .coach-body h3{margin:0 0 3px;font-family:var(--font-display);font-size:1.3rem;font-weight:600;line-height:1.25;color:var(--ink)}
-.coach-role{margin:0 0 10px;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-text)}
+.coach-role{display:inline-flex;align-items:center;width:fit-content;margin:0 0 10px;padding:3px 10px;border-radius:999px;background:var(--cream);font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--burgundy)}
 .coach-exp{margin:0 0 8px;font-size:.78rem;color:var(--muted)}
 .coach-desc{margin:0;font-size:.88rem;line-height:1.68;color:var(--muted)}
 
@@ -427,114 +480,163 @@ ul{margin:0;padding:0}
   transition:color .2s ease,border-color .2s ease;
 }
 .filter-btn:hover{color:var(--ink)}
-.filter-btn[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+.filter-btn[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--burgundy)}
 .filter-btn .count{
   display:inline-flex;align-items:center;justify-content:center;
   min-width:22px;height:19px;padding:0 5px;
-  border:1px solid var(--accent);border-radius:99px;background:var(--accent);
+  border:1px solid var(--burgundy);border-radius:99px;background:var(--burgundy);
   font-size:.66rem;font-weight:600;color:#fff;
 }
 
 .gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .gallery-card{
   display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;
-  border:1px solid var(--line);border-radius:var(--radius);color:inherit;
-  transition:border-color .2s ease,transform .25s var(--ease);
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);
+  box-shadow:var(--shadow-soft);
+  transition:border-color .22s ease,transform .25s var(--ease),box-shadow .25s var(--ease);
 }
-.gallery-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.gallery-card:hover{border-color:rgba(201,164,92,.75);transform:translateY(-3px);box-shadow:var(--shadow)}
 .gallery-card.is-hidden{display:none}
 .g-media{width:100%;aspect-ratio:4/3}
 .g-media img{transition:transform .5s var(--ease)}
 .gallery-card:hover .g-media img{transform:scale(1.04)}
 .g-info{display:flex;flex-direction:column;gap:3px;padding:13px 14px 15px}
-.g-cat{font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text)}
+.g-cat{display:inline-flex;align-self:flex-start;padding:2px 8px;border-radius:999px;background:var(--cream);font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--burgundy)}
 .g-title{font-size:.86rem;font-weight:600;line-height:1.4;color:var(--ink)}
 
-.lightbox{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(6,6,8,.97);color:#fff}
+.lightbox{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(15,12,12,.97);color:#fff}
 .lightbox::backdrop{background:rgba(0,0,0,.7)}
 .lightbox[open]{display:block}
 .lb-shell{display:flex;flex-direction:column;height:100%;padding:16px clamp(14px,3vw,32px) 22px}
 .lb-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.lb-meta{display:flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#cbd5e1}
-.lb-count{font-weight:600;color:#fff}
-.lb-close{width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.25);border-radius:var(--radius-sm);background:transparent;color:#fff;transition:background-color .2s ease}
-.lb-close:hover{background:rgba(255,255,255,.12)}
+.lb-meta{display:flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#d6cfc4}
+.lb-count{font-weight:600;color:var(--gold-light)}
+.lb-close{width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.25);border-radius:var(--radius-sm);background:transparent;color:#fff;transition:background-color .2s ease,border-color .2s ease}
+.lb-close:hover{background:rgba(255,255,255,.12);border-color:rgba(201,164,92,.65)}
 .lb-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 0 6px}
 .lb-figure{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:min(1080px,100%);min-width:0;margin:0}
 .lb-img-wrap{width:100%;min-height:300px;background:rgba(255,255,255,.05);border-radius:4px}
-.lb-img-wrap img{width:auto;max-width:100%;max-height:calc(100vh - 190px);height:auto;object-fit:contain;margin-inline:auto}
-.lb-img-wrap.is-missing::after{color:#cbd5e1}
+.lb-img-wrap img{position:static;inset:auto;width:auto;max-width:100%;max-height:calc(100vh - 190px);height:auto;object-fit:contain;margin-inline:auto}
+.lb-img-wrap.is-missing::after{color:#d6cfc4}
 .lb-caption{display:flex;flex-direction:column;gap:3px;max-width:72ch;text-align:center}
 .lb-caption strong{font-size:.95rem;font-weight:600}
-.lb-caption span{font-size:.82rem;line-height:1.55;color:#cbd5e1}
-.lb-nav{width:42px;height:42px;flex:0 0 auto;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(0,0,0,.4);color:#fff;transition:background-color .2s ease}
-.lb-nav:hover{background:rgba(255,255,255,.14)}
+.lb-caption span{font-size:.82rem;line-height:1.55;color:#d6cfc4}
+.lb-nav{width:42px;height:42px;flex:0 0 auto;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(0,0,0,.4);color:#fff;transition:background-color .2s ease,border-color .2s ease}
+.lb-nav:hover{background:rgba(255,255,255,.14);border-color:rgba(201,164,92,.65)}
 
 /* ---------- 9. Sekolah Mitra ---------- */
 .partners-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.partner-card{display:flex;gap:20px;align-items:flex-start;padding:24px;border:1px solid var(--line);border-radius:var(--radius)}
+.partner-card{
+  display:flex;gap:20px;align-items:flex-start;padding:24px;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);
+  box-shadow:var(--shadow-soft);transition:border-color .22s ease,transform .25s var(--ease),box-shadow .25s var(--ease);
+}
+.partner-card:hover{border-color:rgba(201,164,92,.75);transform:translateY(-3px);box-shadow:var(--shadow)}
 .partner-logo{width:84px;height:84px;flex:0 0 auto;display:grid;place-items:center;border-radius:var(--radius-sm);background:transparent}
 .partner-logo img{width:100%;height:100%;object-fit:contain}
 .partner-logo.is-missing{background:var(--placeholder);border:1px dashed var(--line-strong)}
-.partner-loc{display:block;margin-bottom:4px;font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.partner-loc{display:block;margin-bottom:4px;font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink)}
 .partner-body h3{margin:0 0 8px;font-family:var(--font-display);font-size:1.4rem;font-weight:600;line-height:1.25;color:var(--ink)}
 .partner-body p{margin:0 0 12px;font-size:.9rem;line-height:1.72;color:var(--muted)}
 .partner-status{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;color:var(--ink-2)}
-.partner-status .icon{width:14px;height:14px;color:var(--accent-text)}
-.partner-cta{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px 30px;border:1px solid var(--line);border-radius:var(--radius)}
-.partner-cta h3{margin:0 0 6px;font-family:var(--font-display);font-size:1.45rem;font-weight:600;line-height:1.25;color:var(--ink)}
-.partner-cta p{margin:0;max-width:60ch;font-size:.92rem;line-height:1.7;color:var(--muted)}
+.partner-status .icon{width:18px;height:18px;padding:2px;border-radius:50%;background:var(--cream);color:var(--burgundy)}
 
 /* ---------- 10. Kontak ---------- */
-.contact-shell{border:1px solid var(--card-line);border-radius:var(--radius);padding:clamp(24px,3.4vw,44px)}
-.contact-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:30px}
-.contact-title{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(1.85rem,3.2vw,2.55rem);line-height:1.16;letter-spacing:-.01em;color:var(--ink)}
-.contact-title .accent{color:var(--accent-text)}
-.contact-head p{margin:0;font-size:.95rem;line-height:1.78;color:var(--muted)}
-.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.contact-card{display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--blue-card);transition:border-color .2s ease}
-.contact-card:hover{border-color:var(--line-strong)}
+.contact-shell{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(201,164,92,.4);border-radius:calc(var(--radius) + 6px);
+  padding:clamp(24px,3.6vw,48px);
+  background:radial-gradient(120% 140% at 100% 0%, #7C1A29 0%, var(--burgundy) 46%, var(--burgundy-dark) 100%);
+  color:#fff;
+  --ink:#ffffff;
+  --ink-2:rgba(255,255,255,.9);
+  --muted:rgba(255,255,255,.82);
+  --line:rgba(255,255,255,.18);
+  --line-strong:rgba(255,255,255,.45);
+  --accent-text:var(--gold-light);
+  --focus-ring:var(--gold-light);
+}
+.contact-shell::before{
+  content:"";position:absolute;right:-90px;top:-110px;width:320px;height:320px;border-radius:50%;
+  border:1px solid rgba(201,164,92,.25);box-shadow:0 0 0 30px rgba(201,164,92,.06),0 0 0 62px rgba(201,164,92,.04);
+  pointer-events:none;
+}
+.contact-head{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;margin-bottom:30px}
+.contact-title{margin:0 0 14px;font-family:var(--font-display);font-weight:600;font-size:clamp(1.85rem,3.2vw,2.55rem);line-height:1.16;letter-spacing:-.01em;color:var(--ink)}
+.contact-title .accent{color:var(--gold-light)}
+.contact-head p{margin:0;max-width:64ch;font-size:.95rem;line-height:1.78;color:var(--muted)}
+.contact-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.contact-card{
+  display:flex;flex-direction:column;padding:22px;
+  background:#fff;border:1px solid rgba(37,37,37,.08);border-radius:var(--radius);color:var(--ink);
+  --ink:#252525;--ink-2:#3F3A35;--muted:#6C6459;
+  box-shadow:0 18px 36px -24px rgba(0,0,0,.55);
+  transition:border-color .22s ease,transform .25s var(--ease),box-shadow .25s var(--ease);
+}
+.contact-card:hover{transform:translateY(-3px);box-shadow:0 24px 44px -24px rgba(0,0,0,.6)}
+.contact-card--wa:hover{border-color:rgba(37,211,102,.7)}
+.contact-card--ig:hover{border-color:rgba(221,42,123,.65)}
+.contact-card--tt:hover{border-color:rgba(37,37,37,.55)}
 .contact-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.contact-icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--accent-text)}
-.contact-num{font-size:.66rem;font-weight:600;letter-spacing:.12em;color:var(--muted)}
+.contact-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--cream);color:#fff}
+.contact-icon--wa{background:var(--wa)}
+.contact-icon--ig{background:linear-gradient(45deg,var(--ig-1) 0%,var(--ig-2) 18%,var(--ig-3) 52%,var(--ig-4) 78%,var(--ig-5) 100%)}
+.contact-icon--tt{background:linear-gradient(180deg,#1B1B1B,#0B0B0B);border:1px solid rgba(255,255,255,.14)}
+.contact-icon .brand-icon{width:21px;height:21px}
+.contact-num{font-size:.66rem;font-weight:600;letter-spacing:.12em;color:var(--gold-ink)}
 .contact-card h3{margin:0 0 4px;font-size:1rem;font-weight:600;color:var(--ink)}
 .contact-value{margin:0 0 18px;font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
-.contact-go{display:inline-flex;align-items:center;gap:6px;margin-top:auto;font-size:.8rem;font-weight:600;color:var(--accent-text)}
-.contact-go .icon{width:14px;height:14px}
+.contact-btn{margin-top:auto;width:100%}
 
-/* ---------- 11. Footer ---------- */
-.site-footer{border-top:1px solid var(--line);padding-top:clamp(42px,5vw,62px)}
-.footer-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr) minmax(0,.8fr);gap:clamp(28px,4vw,56px);padding-bottom:40px}
+/* ---------- 11. Footer + ornamen silat ---------- */
+.site-footer{position:relative;overflow:hidden;background:var(--charcoal);color:var(--cream);border-top:3px solid var(--gold);padding-top:clamp(42px,5vw,62px);
+  --ink:#ffffff;--ink-2:rgba(255,255,255,.9);--muted:rgba(245,243,239,.74);--line:rgba(255,255,255,.13);--line-strong:rgba(255,255,255,.4);--accent-text:var(--gold-light);--focus-ring:var(--gold-light);
+}
+.site-footer .logo-plate{border-color:rgba(201,164,92,.38)}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr) minmax(0,.85fr);gap:clamp(28px,4vw,56px);padding-bottom:40px}
 .footer-brand .logo-plate{margin-bottom:16px}
-.footer-brand h3{margin:0 0 10px;font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:var(--ink)}
+.footer-brand h3{margin:0 0 10px;font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:#fff}
 .footer-brand p{margin:0;max-width:44ch;font-size:.9rem;line-height:1.75;color:var(--muted)}
-.footer-col h4{margin:0 0 14px;font-size:.7rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.footer-col h4{margin:0 0 14px;font-size:.7rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
 .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
 .footer-col a{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted);transition:color .2s ease}
-.footer-col a:hover{color:var(--accent-text)}
+.footer-col a:hover{color:var(--gold-light)}
 .footer-col .icon{width:15px;height:15px}
+.footer-socials{display:grid;gap:9px;max-width:230px}
+.footer-socials li{display:block}
+.footer-socials .social-btn{width:100%;justify-content:flex-start;padding:0 18px}
 .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:18px 0 22px;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted)}
+.footer-ornament{
+  position:relative;display:flex;justify-content:flex-end;margin-top:2px;pointer-events:none;
+  mix-blend-mode:screen;opacity:.95;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 18%);
+}
+.footer-ornament img{width:min(780px,60vw);height:auto}
 
 /* ---------- 12. Tombol musik & kembali ke atas ---------- */
 .music-fab,.to-top{
   position:fixed;bottom:20px;z-index:220;
   width:44px;height:44px;padding:0;display:grid;place-items:center;
-  border:1px solid var(--line);border-radius:var(--radius-sm);
-  background:var(--bg);color:var(--ink);box-shadow:var(--shadow);
+  border:1px solid rgba(37,37,37,.14);border-radius:var(--radius-sm);
+  background:#fff;color:var(--burgundy);box-shadow:var(--shadow);
   transition:background-color .2s ease,border-color .2s ease,color .2s ease,opacity .2s ease,transform .2s ease;
 }
 .music-fab{right:20px;bottom:20px}
 .to-top{right:20px;bottom:74px;opacity:0;pointer-events:none;transform:translateY(6px)}
 .to-top.is-visible{opacity:1;pointer-events:auto;transform:none}
-.music-fab:hover,.to-top:hover{border-color:var(--line-strong);color:var(--accent-text)}
+.music-fab:hover,.to-top:hover{border-color:var(--gold);color:var(--burgundy-dark);background:var(--cream)}
 .music-fab .icon{width:19px;height:19px}
 .music-fab .ico-music-on{display:none}
-.music-fab.is-playing{background:var(--accent);border-color:var(--accent);color:#fff}
+.music-fab.is-playing{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
 .music-fab.is-playing .ico-music-off{display:none}
 .music-fab.is-playing .ico-music-on{display:block}
 .music-fab.is-loading{opacity:.6}
 
 /* ---------- 13. Responsif ---------- */
+@media (max-width:1120px){
+  .header-socials{display:none}
+}
 @media (max-width:1024px){
   .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .coaches-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -544,20 +646,18 @@ ul{margin:0;padding:0}
   .nav-toggle{display:grid}
   .header-inner{gap:12px}
   .header-actions{margin-left:auto}
-  .hero-grid{grid-template-columns:1fr;gap:36px}
-  .hero-figure{margin:0 auto;max-width:440px}
+  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .hero-figure{margin:0 auto;max-width:460px}
 }
 @media (max-width:900px){
   .about-grid{grid-template-columns:1fr}
   .about-figure{max-width:600px}
   .partners-grid{grid-template-columns:1fr}
-  .contact-head{grid-template-columns:1fr;align-items:start}
   .contact-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
   .footer-brand{grid-column:1/-1}
 }
 @media (max-width:780px){
-  .topbar{display:none}
   .pillars-grid{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -568,8 +668,8 @@ ul{margin:0;padding:0}
   .lb-prev{left:0}
   .lb-next{right:0}
   .lb-img-wrap img{max-height:calc(100vh - 230px)}
-  /* ruang bawah agar teks copyright tidak tertutup tombol musik & kembali ke atas */
-  .footer-bottom{padding-bottom:124px}
+  .footer-ornament img{width:100%}
+  .footer-ornament{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.35) 0,#000 22%);mask-image:linear-gradient(90deg,rgba(0,0,0,.35) 0,#000 22%)}
 }
 @media (max-width:540px){
   .gallery-grid{grid-template-columns:1fr}
@@ -577,6 +677,11 @@ ul{margin:0;padding:0}
   .footer-grid{grid-template-columns:1fr}
   .brand-name{display:none}
   .mobile-menu-head .brand-name{display:none}
+  .hero-figure{max-width:100%}
+  .hero-figure::before{left:-10px;top:-10px;right:14px;bottom:40px}
+  .hero-art-caption{left:16px;top:15px;max-width:68%}
+  .hero-logo{left:10px;bottom:10px;width:78px;height:32px}
+  .hero-logo img{width:92px;margin-top:2px}
 }
 @media (min-width:981px){.mobile-menu{display:none!important}}
 
@@ -595,22 +700,18 @@ ul{margin:0;padding:0}
 
      1) LOGO SSJ
         File  : assets/images/logo/logo-ssj.jpeg
-        Dipakai: header, menu mobile, pojok kiri bawah foto hero, dan footer.
+        Dipakai: header, menu mobile, pojok kiri bawah ilustrasi hero, dan footer.
         Cari  : "LOGO SSJ — HEADER", "LOGO SSJ — HERO", "LOGO SSJ — FOOTER".
 
-     2) FOTO HERO
-        File  : assets/images/hero/hero-athlete.jpg  (disarankan portrait 4:5)
-        Cari  : "FOTO HERO".
-
-     3) FOTO TENTANG SSJ
+     2) FOTO TENTANG SSJ
         File  : assets/images/history/about-ssj.jpg  (disarankan landscape 4:3)
         Cari  : "FOTO TENTANG SSJ".
 
-     4) FOTO PELATIH (6 foto)
+     3) FOTO PELATIH (6 foto)
         File  : assets/images/coaches/coach-01.jpg s/d coach-06.jpg (portrait 4:5)
         Cari  : "FOTO PELATIH 01" ... "FOTO PELATIH 06".
 
-     5) FOTO GALERI / DOKUMENTASI (10 foto, 5 kategori)
+     4) FOTO GALERI / DOKUMENTASI (10 foto, 5 kategori)
         File  : assets/images/documentation/
                 training-01.jpg, training-02.jpg,              (Training)
                 championship-01.jpg, championship-02.jpg,      (Championship)
@@ -620,15 +721,20 @@ ul{margin:0;padding:0}
                 (semua landscape 4:3)
         Cari  : "FOTO GALERI 01" ... "FOTO GALERI 10".
 
-     6) LOGO SEKOLAH MITRA (2 logo)
+     5) LOGO SEKOLAH MITRA (2 logo)
         File  : assets/images/partners/mitra-kebon-baru-09.svg
                 assets/images/partners/mitra-tugu-3-cimanggis.svg
         Cari  : "LOGO SEKOLAH MITRA 1" dan "LOGO SEKOLAH MITRA 2".
 
-     7) LAGU
+     6) LAGU
         File  : assets/music/langkah-juara.wav
         Atau ubah nama file di <script> paling bawah, pada bagian
         "LAGU LOKAL — GANTI DI SINI" (variabel MUSIC.src).
+
+     7) ILUSTRASI PENCAK SILAT (2 aset WebP, ringan & siap GitHub Pages)
+        File  : assets/images/illustration/silat-hero.webp    (hero, 5:6)
+                assets/images/illustration/silat-footer.webp  (ornamen footer, 4:1)
+        Cari  : "ILUSTRASI PENCAK SILAT — HERO", "ORNAMEN SILAT — FOOTER".
 
      CARA TERMUDAH: timpa file lama dengan nama file yang sama, lalu muat ulang
      halaman (Ctrl + F5). Jika nama file berbeda, ubah nilai src="..." / data-image="..."
@@ -649,23 +755,15 @@ ul{margin:0;padding:0}
   <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L4 20.5l1.5-4A8.4 8.4 0 1 1 20.5 11.7Z"/><path d="M9.2 8.9c.3-.1.6 0 .8.4l.7 1.4c.1.3.1.6-.1.8l-.5.5c.5 1 1.3 1.8 2.3 2.3l.5-.5c.2-.2.5-.3.8-.1l1.4.7c.4.2.5.5.4.8-.2.9-1 1.5-2 1.5-3.6-.3-6.7-3.4-7-7 0-1 .6-1.8 1.5-2Z"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.2a4.3 4.3 0 1 1-3.7-4.3v2.7a1.7 1.7 0 1 0 1.1 1.6V3h2.6c.5 2.2 2 3.7 4.5 4v2.7c-1.7 0-3.2-.5-4.5-1.4"/></symbol>
+  <!-- Ikon brand asli untuk tombol media sosial (fill, tanpa stroke) -->
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="#25F4EE" stroke="none" transform="translate(-1.15 -0.9)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#FE2C55" stroke="none" transform="translate(1.15 0.9)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="currentColor" stroke="none" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.7c0 4.5 3 7.7 7.5 9.3 4.5-1.6 7.5-4.8 7.5-9.3V6L12 3Z"/><path d="m9 12 2.1 2.1L15.2 10"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2 4 2 4H5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4 4 10-10"/></symbol>
 </svg>
-
-<!-- ============ TOP BAR (tipis, informasi singkat) ============ -->
-<div class="topbar">
-  <div class="container topbar-inner">
-    <span class="topbar-note">Pencak Silat &bull; Jakarta, Indonesia</span>
-    <div class="topbar-links">
-      <a href="https://www.instagram.com/silat_sport_jkt" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://www.tiktok.com/@silatsportjakarta" target="_blank" rel="noopener noreferrer">TikTok</a>
-      <a href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-    </div>
-  </div>
-</div>
 
 <!-- ============ HEADER / NAVIGASI ============ -->
 <header class="site-header" id="siteHeader">
@@ -688,9 +786,13 @@ ul{margin:0;padding:0}
     </nav>
 
     <div class="header-actions">
-      <a class="btn btn-primary btn-sm header-cta" href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer">
+      <div class="header-socials" role="group" aria-label="Media sosial SSJ">
+        <a class="social-btn social-btn--sm social-btn--instagram" href="https://www.instagram.com/silat_sport_jkt" target="_blank" rel="noopener noreferrer" aria-label="Instagram Silat Sport Jakarta"><svg class="brand-icon" aria-hidden="true"><use href="#i-ig"></use></svg><span>Instagram</span></a>
+        <a class="social-btn social-btn--sm social-btn--tiktok" href="https://www.tiktok.com/@silatsportjakarta" target="_blank" rel="noopener noreferrer" aria-label="TikTok Silat Sport Jakarta"><svg class="brand-icon" aria-hidden="true"><use href="#i-tt"></use></svg><span>TikTok</span></a>
+      </div>
+      <a class="social-btn social-btn--sm social-btn--whatsapp header-cta" href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer" aria-label="Gabung Silat Sport Jakarta via WhatsApp">
+        <svg class="brand-icon" aria-hidden="true"><use href="#i-wa"></use></svg>
         <span>Gabung SSJ</span>
-        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"></use></svg>
       </a>
       <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-controls="mobileMenu" aria-expanded="false">
         <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"></use></svg>
@@ -731,10 +833,10 @@ ul{margin:0;padding:0}
       <a class="mm-contact" href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer">WhatsApp &middot; +62 896-7365-1810</a>
       <div class="mm-bottom">
         <span class="mm-copy">&copy; <span id="menuYear">2026</span> Silat Sport Jakarta</span>
-        <div class="mm-socials" aria-label="Kanal resmi SSJ">
-          <a href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp SSJ"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg></a>
-          <a href="https://www.instagram.com/silat_sport_jkt" target="_blank" rel="noopener noreferrer" aria-label="Instagram SSJ"><svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg></a>
-          <a href="https://www.tiktok.com/@silatsportjakarta" target="_blank" rel="noopener noreferrer" aria-label="TikTok SSJ"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"></use></svg></a>
+        <div class="mm-socials" role="group" aria-label="Kanal resmi SSJ">
+          <a class="social-btn social-btn--whatsapp" href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp SSJ"><svg class="brand-icon" aria-hidden="true"><use href="#i-wa"></use></svg><span>WhatsApp</span></a>
+          <a class="social-btn social-btn--instagram" href="https://www.instagram.com/silat_sport_jkt" target="_blank" rel="noopener noreferrer" aria-label="Instagram SSJ"><svg class="brand-icon" aria-hidden="true"><use href="#i-ig"></use></svg><span>Instagram</span></a>
+          <a class="social-btn social-btn--tiktok" href="https://www.tiktok.com/@silatsportjakarta" target="_blank" rel="noopener noreferrer" aria-label="TikTok SSJ"><svg class="brand-icon" aria-hidden="true"><use href="#i-tt"></use></svg><span>TikTok</span></a>
         </div>
       </div>
     </div>
@@ -764,17 +866,21 @@ ul{margin:0;padding:0}
       </div>
 
       <figure class="hero-figure">
-        <!-- ===== FOTO HERO =====
-             Ganti foto: timpa file assets/images/hero/hero-athlete.jpg (portrait 4:5)
-             atau ubah nilai src di bawah ini. -->
-        <div class="media hero-media" data-fallback="Foto hero belum tersedia">
-          <img src="assets/images/hero/hero-athlete.jpg" alt="Atlet pencak silat dalam sikap pasang dengan seragam hitam dan sabuk merah" width="1280" height="1600" fetchpriority="high" decoding="async">
+        <!-- ===== ILUSTRASI PENCAK SILAT — HERO =====
+             Aset: assets/images/illustration/silat-hero.webp (rasio 5:6).
+             Ilustrasi menjadi visual pendukung utama di sisi kanan hero. -->
+        <div class="hero-art">
+          <img src="assets/images/illustration/silat-hero.webp" alt="Ilustrasi dua pesilat SSJ berseragam hitam dengan sabuk merah dan emas sedang bertanding dalam gerakan pencak silat" width="1200" height="1440" fetchpriority="high" decoding="async" data-hide-on-error>
+          <div class="hero-art-caption">
+            <strong>The Art of Pencak Silat</strong>
+            <span>Strength, Discipline &amp; Honor</span>
+          </div>
+          <!-- ===== LOGO SSJ — HERO (pojok kiri bawah ilustrasi) =====
+               Ganti logo: timpa assets/images/logo/logo-ssj.jpeg -->
+          <span class="logo-plate logo-plate--sm hero-logo">
+            <img src="assets/images/logo/logo-ssj.jpeg" alt="Logo Silat Sport Jakarta" width="108" height="102">
+          </span>
         </div>
-        <!-- ===== LOGO SSJ — HERO (pojok kiri bawah foto) =====
-             Ganti logo: timpa file assets/images/logo/logo-ssj.jpeg -->
-        <span class="logo-plate logo-plate--md hero-logo">
-          <img src="assets/images/logo/logo-ssj.jpeg" alt="Logo Silat Sport Jakarta" width="122" height="115">
-        </span>
       </figure>
     </div>
   </section>
@@ -790,11 +896,13 @@ ul{margin:0;padding:0}
 
       <div class="about-grid">
         <figure class="about-figure">
-          <!-- ===== FOTO TENTANG SSJ =====
-               Ganti foto: timpa file assets/images/history/about-ssj.jpg (landscape 4:3)
-               atau ubah nilai src di bawah ini. -->
-          <div class="media about-media" data-fallback="Foto tentang SSJ belum tersedia">
-            <img src="assets/images/history/about-ssj.jpg" alt="Suasana latihan pencak silat di aula dengan cahaya pagi" width="1280" height="960" loading="lazy" decoding="async">
+          <div class="about-media-wrap">
+            <!-- ===== FOTO TENTANG SSJ =====
+                 Ganti foto: timpa file assets/images/history/about-ssj.jpg (landscape 4:3)
+                 atau ubah nilai src di bawah ini. -->
+            <div class="media about-media" data-fallback="Foto tentang SSJ belum tersedia">
+              <img src="assets/images/history/about-ssj.jpg" alt="Suasana latihan pencak silat di aula dengan cahaya pagi" width="1280" height="960" loading="lazy" decoding="async">
+            </div>
           </div>
           <figcaption class="about-caption">
             <strong>Latihan. Disiplin. Hormat.</strong>
@@ -1159,18 +1267,6 @@ ul{margin:0;padding:0}
           </div>
         </article>
 
-        <article class="partner-cta">
-          <div>
-            <span class="mini-label">Sekolah Anda berikutnya?</span>
-            <h3>Bawa pencak silat ke sekolah Anda.</h3>
-            <p>Buka kolaborasi program pembinaan, ekskul, atau kegiatan pencak silat bersama SSJ.</p>
-          </div>
-          <a class="btn btn-primary" href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer">
-            <span>Diskusi via WhatsApp</span>
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
-          </a>
-        </article>
-
       </div>
     </div>
   </section>
@@ -1180,42 +1276,40 @@ ul{margin:0;padding:0}
     <div class="container">
       <div class="contact-shell">
         <div class="contact-head">
-          <div>
-            <div class="section-kicker"><span class="idx">05</span><span>Kontak</span></div>
-            <h2 class="contact-title" id="contactTitle">Siap masuk<br><span class="accent">gelanggang?</span></h2>
-          </div>
+          <div class="section-kicker"><span class="idx">05</span><span>Kontak</span></div>
+          <h2 class="contact-title" id="contactTitle">Siap masuk<br><span class="accent">gelanggang?</span></h2>
           <p>Ingin bergabung, mengundang SSJ ke sekolah Anda, atau berkolaborasi? Terhubung langsung melalui tiga kanal resmi berikut.</p>
         </div>
 
         <div class="contact-grid">
-          <a class="contact-card" href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer" aria-label="Hubungi Silat Sport Jakarta via WhatsApp">
+          <a class="contact-card contact-card--wa" href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer" aria-label="Hubungi Silat Sport Jakarta via WhatsApp">
             <span class="contact-top">
-              <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#i-whatsapp"></use></svg></span>
+              <span class="contact-icon contact-icon--wa" aria-hidden="true"><svg class="brand-icon"><use href="#i-wa"></use></svg></span>
               <span class="contact-num">01</span>
             </span>
             <h3>WhatsApp</h3>
             <span class="contact-value">+62 896-7365-1810</span>
-            <span class="contact-go"><span>Chat sekarang</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            <span class="social-btn social-btn--whatsapp contact-btn"><svg class="brand-icon" aria-hidden="true"><use href="#i-wa"></use></svg><span>Chat sekarang</span></span>
           </a>
 
-          <a class="contact-card" href="https://www.instagram.com/silat_sport_jkt" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram resmi Silat Sport Jakarta">
+          <a class="contact-card contact-card--ig" href="https://www.instagram.com/silat_sport_jkt" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram resmi Silat Sport Jakarta">
             <span class="contact-top">
-              <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#i-instagram"></use></svg></span>
+              <span class="contact-icon contact-icon--ig" aria-hidden="true"><svg class="brand-icon"><use href="#i-ig"></use></svg></span>
               <span class="contact-num">02</span>
             </span>
             <h3>Instagram</h3>
             <span class="contact-value">@silat_sport_jkt</span>
-            <span class="contact-go"><span>Lihat feed &amp; DM</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            <span class="social-btn social-btn--instagram contact-btn"><svg class="brand-icon" aria-hidden="true"><use href="#i-ig"></use></svg><span>Lihat feed &amp; DM</span></span>
           </a>
 
-          <a class="contact-card" href="https://www.tiktok.com/@silatsportjakarta" target="_blank" rel="noopener noreferrer" aria-label="Buka TikTok resmi Silat Sport Jakarta">
+          <a class="contact-card contact-card--tt" href="https://www.tiktok.com/@silatsportjakarta" target="_blank" rel="noopener noreferrer" aria-label="Buka TikTok resmi Silat Sport Jakarta">
             <span class="contact-top">
-              <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#i-tiktok"></use></svg></span>
+              <span class="contact-icon contact-icon--tt" aria-hidden="true"><svg class="brand-icon"><use href="#i-tt"></use></svg></span>
               <span class="contact-num">03</span>
             </span>
             <h3>TikTok</h3>
             <span class="contact-value">@silatsportjakarta</span>
-            <span class="contact-go"><span>Tonton dokumentasi</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+            <span class="social-btn social-btn--tiktok contact-btn"><svg class="brand-icon" aria-hidden="true"><use href="#i-tt"></use></svg><span>Tonton dokumentasi</span></span>
           </a>
         </div>
       </div>
@@ -1246,10 +1340,10 @@ ul{margin:0;padding:0}
       </div>
       <div class="footer-col">
         <h4>Terhubung</h4>
-        <ul>
-          <li><a href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span>WhatsApp</span></a></li>
-          <li><a href="https://www.instagram.com/silat_sport_jkt" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg><span>Instagram</span></a></li>
-          <li><a href="https://www.tiktok.com/@silatsportjakarta" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"></use></svg><span>TikTok</span></a></li>
+        <ul class="footer-socials">
+          <li><a class="social-btn social-btn--whatsapp" href="https://wa.me/6289673651810" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Silat Sport Jakarta"><svg class="brand-icon" aria-hidden="true"><use href="#i-wa"></use></svg><span>WhatsApp</span></a></li>
+          <li><a class="social-btn social-btn--instagram" href="https://www.instagram.com/silat_sport_jkt" target="_blank" rel="noopener noreferrer" aria-label="Instagram Silat Sport Jakarta"><svg class="brand-icon" aria-hidden="true"><use href="#i-ig"></use></svg><span>Instagram</span></a></li>
+          <li><a class="social-btn social-btn--tiktok" href="https://www.tiktok.com/@silatsportjakarta" target="_blank" rel="noopener noreferrer" aria-label="TikTok Silat Sport Jakarta"><svg class="brand-icon" aria-hidden="true"><use href="#i-tt"></use></svg><span>TikTok</span></a></li>
         </ul>
       </div>
     </div>
@@ -1257,6 +1351,12 @@ ul{margin:0;padding:0}
       <span>&copy; <span id="year">2026</span> Silat Sport Jakarta (SSJ). Seluruh hak dilindungi.</span>
       <span>Pencak Silat &bull; Jakarta, Indonesia</span>
     </div>
+  </div>
+  <!-- ===== ORNAMEN SILAT — FOOTER =====
+       Aset: assets/images/illustration/silat-footer.webp (rasio 4:1).
+       Siluet dekoratif emas & burgundy di dasar footer. -->
+  <div class="footer-ornament" aria-hidden="true">
+    <img src="assets/images/illustration/silat-footer.webp" alt="" width="1600" height="400" loading="lazy" decoding="async" data-hide-on-error>
   </div>
 </footer>
 
@@ -1345,6 +1445,7 @@ ul{margin:0;padding:0}
   document.addEventListener('error', (event) => {
     const el = event.target;
     if (!el || el.tagName !== 'IMG') return;
+    if (el.hasAttribute('data-hide-on-error')) { el.style.display = 'none'; return; }
     const box = el.closest('.media');
     if (box && !box.classList.contains('is-missing')) {
       box.classList.add('is-missing');
